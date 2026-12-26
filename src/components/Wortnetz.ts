@@ -1,0 +1,160 @@
+// The logic of Wortnetz.vue: a core word with candidates (mode verbinden: each candidate gets a named connection)
+// or with its profile card (mode steckbrief: cause of change and valuation).
+import { pick } from "./Zufall.ts";
+
+export const VERBINDUNGEN = ["Synonym", "Gegenwort", "Oberbegriff", "Unterbegriff", "Wortfamilie", "keine"] as const;
+export type Verbindung = "Synonym" | "Gegenwort" | "Oberbegriff" | "Unterbegriff" | "Wortfamilie" | "keine";
+
+/** The test each connection has to pass. */
+export const PROBEN: Record<Verbindung, string> = {
+  Synonym: "Kann es das Kernwort im Satz ersetzen, ohne dass sich der Sinn ändert?",
+  Gegenwort: "Dreht es den Sinn um?",
+  Oberbegriff: "Stimmt der Satz „Ein Kernwort ist ein …“?",
+  Unterbegriff: "Stimmt der Satz „Ein … ist ein Kernwort“?",
+  Wortfamilie: "Steckt derselbe Wortstamm darin?",
+  keine: "Keine der Proben geht auf.",
+};
+
+export const URSACHEN = [
+  "Sprachkontakt",
+  "neue Sache oder Technik",
+  "Sprachökonomie",
+  "digitale Kommunikation",
+  "Wandel der Norm",
+] as const;
+export type Ursache =
+  | "Sprachkontakt"
+  | "neue Sache oder Technik"
+  | "Sprachökonomie"
+  | "digitale Kommunikation"
+  | "Wandel der Norm";
+
+export const WERTUNGEN = ["aufwertend", "neutral", "abwertend"] as const;
+export type Wertung = "aufwertend" | "neutral" | "abwertend";
+
+export interface Kandidat {
+  text: string;
+  verbindung: Verbindung;
+  /** What the test shows for this candidate. */
+  probe: string;
+}
+
+export interface Station {
+  wann: string;
+  was: string;
+}
+
+export interface Eintrag {
+  wort: string;
+  satz?: string;
+  kandidaten?: Kandidat[];
+  herkunft?: string;
+  zeit?: Station[];
+  ursache?: Ursache;
+  wertung?: Wertung;
+  /** For wertung: the synonym with another valuation and why this one sounds as it does. */
+  grund?: string;
+}
+
+export interface Props {
+  modus: "verbinden" | "steckbrief";
+  eintraege: Eintrag[];
+}
+
+export interface Task extends Eintrag {
+  modus: Props["modus"];
+}
+
+export interface Answer {
+  verbindungen?: string[];
+  ursache?: string;
+  wertung?: string;
+}
+
+export function generate(seed: number, props: Props): Task {
+  return { modus: props.modus, ...pick(props.eintraege, seed) };
+}
+
+export function check(task: Task, answer: Answer): boolean {
+  if (task.modus === "verbinden") {
+    const list = task.kandidaten ?? [];
+    return list.every((k, i) => answer.verbindungen?.[i] === k.verbindung);
+  }
+  return (
+    (task.ursache === undefined || answer.ursache === task.ursache) &&
+    (task.wertung === undefined || answer.wertung === task.wertung)
+  );
+}
+
+export function solution(task: Task): Answer {
+  if (task.modus === "verbinden") return { verbindungen: (task.kandidaten ?? []).map((k) => k.verbindung) };
+  return {
+    ...(task.ursache ? { ursache: task.ursache } : {}),
+    ...(task.wertung ? { wertung: task.wertung } : {}),
+  };
+}
+
+export function wrong(task: Task): Answer {
+  if (task.modus === "verbinden")
+    return { verbindungen: (task.kandidaten ?? []).map((k) => (k.verbindung === "keine" ? "Synonym" : "keine")) };
+  return {
+    ...(task.ursache ? { ursache: URSACHEN.find((u) => u !== task.ursache) } : {}),
+    ...(task.wertung ? { wertung: WERTUNGEN.find((w) => w !== task.wertung) } : {}),
+  };
+}
+
+export function reason(task: Task, answer: Answer, _props?: Props, _lang?: string): string | undefined {
+  if (check(task, answer)) return undefined;
+  if (task.modus === "verbinden") {
+    const list = task.kandidaten ?? [];
+    const index = list.findIndex((k, i) => answer.verbindungen?.[i] !== k.verbindung);
+    const chosen = VERBINDUNGEN.find((v) => v === answer.verbindungen?.[index]);
+    const kandidat = list[index];
+    if (!kandidat) return undefined;
+    const test = chosen && chosen !== "keine" ? PROBEN[chosen] : "Probiere jede Verbindung mit ihrer Probe aus.";
+    return `Prüfe „${kandidat.text}“ noch einmal. ${test}`;
+  }
+  if (task.ursache !== undefined && answer.ursache !== task.ursache)
+    return "Zur Ursache: Kam das Wort von außen? Gab es die Sache vorher nicht? Ist es kürzer geworden? Kommt es aus dem Netz? Oder hat sich nur geändert, was als richtig gilt?";
+  return `Zur Wertung: ${task.grund ?? "Klingt das Wort gut, schlecht oder nur sachlich?"}`;
+}
+
+export function asText(answer: Answer, task: Task): string {
+  if (task.modus === "verbinden")
+    return (task.kandidaten ?? []).map((k, i) => `${k.text}: ${answer.verbindungen?.[i] ?? "–"}`).join("; ");
+  return [answer.ursache ? `Ursache: ${answer.ursache}` : "", answer.wertung ? `Wertung: ${answer.wertung}` : ""]
+    .filter(Boolean)
+    .join("; ");
+}
+
+const card = (task: Task) =>
+  [
+    task.herkunft ? `Herkunft: ${task.herkunft}` : "",
+    ...(task.zeit ?? []).map((s) => `${s.wann}: ${s.was}`),
+    task.satz ? `Im Satz: „${task.satz}“` : "",
+  ]
+    .filter(Boolean)
+    .map((line) => `- ${line}`)
+    .join("\n");
+
+export function describe(task: Task, _props: Props, _lang: string): { task: string; solution: string } {
+  if (task.modus === "verbinden") {
+    const words = (task.kandidaten ?? []).map((k) => k.text).join(", ");
+    return {
+      task: `Wortnetz um „${task.wort}“${task.satz ? ` (im Satz: „${task.satz}“)` : ""}. Wie ist jedes dieser Wörter damit verbunden: Synonym, Gegenwort, Oberbegriff, Unterbegriff, Wortfamilie oder keine Verbindung?\n\n${words}`,
+      solution: (task.kandidaten ?? []).map((k) => `- ${k.text}: ${k.verbindung}. ${k.probe}`).join("\n"),
+    };
+  }
+  const asked = [task.ursache ? "die Ursache" : "", task.wertung ? "die Wertung" : ""].filter(Boolean).join(" und ");
+  return {
+    task: `Steckbrief zu „${task.wort}“. Bestimme ${asked}.\n\n${card(task)}`,
+    solution: `${asText(solution(task), task)}.${task.grund ? ` ${task.grund}` : ""}`,
+  };
+}
+
+export const about = {
+  task: "Ein Wortnetz: Das Kind benennt, wie Wörter mit dem Kernwort verbunden sind, oder bestimmt im Steckbrief die Ursache eines Wandels und die Wertung eines Worts.",
+  answer: "Je Wort eine Verbindung oder die Felder Ursache und Wertung.",
+  correct: "Richtig, wenn jede Verbindung ihre Probe besteht und die Felder zum Wort passen.",
+  mistakes: ["Eine Verbindung, deren Probe nicht aufgeht, oder eine Ursache oder Wertung, die nicht passt."],
+};

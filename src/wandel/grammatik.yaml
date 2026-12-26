@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Auch die Grammatik wandelt sich
+description: Schwache Verben, „wegen“ und ein Satz aus einem alten Märchen.
+competencies:
+  - sprachwandel
+scope: "Die Seite lehrt Wandel in der Grammatik: Starke Verben werden schwach (buk wird zu backte, molk zu melkte).
+  Nach wegen steht in der Standardsprache der Genitiv, umgangssprachlich und in Süddeutschland und Österreich auch
+  der Dativ. Ein Satz aus dem Froschkönig von 1857 zeigt Unterschiede zu heute: wo für als, andere Wortstellung,
+  daß statt dass (Rechtschreibreform 1996)."
+blocks:
+  - type: self-test
+    question: "Welche Form ist älter: „er buk“ oder „er backte“?"
+    options:
+      - text: buk
+        correct: true
+        info: „buk“ ist die ältere Form. „backte“ setzt sich durch.
+      - text: backte
+        correct: false
+        info: „backte“ ist die jüngere Form.
+    right: Richtig.
+    wrong: Lies unten, was mit starken Verben passiert.
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text: Nicht nur Wörter ändern sich, auch Formen und Regeln. **Danach kannst du** drei Unterschiede zwischen
+          altem und heutigem Deutsch begründen.
+  - type: section
+    id: verben
+    title: Starke Verben werden schwach
+    blocks:
+      - type: text
+        text: "**Starke** Verben ändern in der Vergangenheit den Vokal: backen, er **buk**. **Schwache** Verben hängen
+          **-te** an: er **backte**. Viele Verben haben heute beide Formen. Die schwache gewinnt oft, weil **eine**
+          Regel leichter ist als viele Sonderformen. Auch das ist Sprachökonomie."
+      - type: table
+        caption: Alte und neuere Form
+        header:
+          - stark
+          - schwach
+        rows:
+          - - er buk
+            - er backte
+          - - er molk
+            - er melkte
+  - type: section
+    id: wegen
+    title: "„wegen“: eine Norm in Bewegung"
+    blocks:
+      - type: text
+        text: "In der Standardsprache steht nach „wegen“ der Genitiv: **wegen des Regens**. In der Umgangssprache, auch
+          in Süddeutschland und Österreich, hörst du den Dativ: **wegen dem Regen**. Was als richtig gilt, die **Norm**,
+          kann sich mit der Zeit verschieben. Heute gilt in der Schule noch der Genitiv."
+  - type: section
+    id: alt
+    title: Ein alter Satz
+    blocks:
+      - type: quote
+        text: In den alten Zeiten, wo das Wünschen noch geholfen hat, lebte ein König, dessen Töchter waren alle schön
+        origin:
+          author: Brüder Grimm
+          work: Der Froschkönig oder der eiserne Heinrich
+          year: 1857
+        source: Kinder- und Hausmärchen, 7. Auflage, Göttingen 1857
+        licence: gemeinfrei
+      - type: text
+        text:
+          "Heute würde man eher sagen: „In den alten Zeiten, **als** das Wünschen noch geholfen hat, lebte ein König,
+          **dessen Töchter alle schön waren**.“ Im selben Märchen steht auch „daß“. Seit der Rechtschreibreform von
+          1996 schreibt man **dass**: Hier hat sich die **Norm** geändert."
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: formen
+        component: Wortnetz
+        props:
+          modus: steckbrief
+          eintraege:
+            - wort: backte
+              satz: Er backte ein Brot.
+              zeit:
+                - wann: früher
+                  was: er buk (Vokal ändert sich)
+                - wann: heute meist
+                  was: er backte (eine Regel für viele Verben)
+              ursache: Sprachökonomie
+            - wort: dass
+              satz: Ich weiß, dass du kommst.
+              zeit:
+                - wann: bis 1996
+                  was: Man schrieb „daß“.
+                - wann: seit 1996
+                  was: "Die Rechtschreibregeln wurden geändert: „dass“."
+              ursache: Wandel der Norm
+            - wort: melkte
+              satz: Sie melkte die Kuh.
+              zeit:
+                - wann: früher
+                  was: sie molk
+                - wann: auch
+                  was: sie melkte (wie die meisten Verben)
+              ursache: Sprachökonomie
+        examples:
+          accepted:
+            - answer:
+                ursache: Sprachökonomie
+              seed: 1
+          rejected:
+            - answer:
+                ursache: Sprachkontakt
+              seed: 1
+      - type: true-false
+        id: dativ
+        text: In der Standardsprache heißt es „wegen dem Stau“.
+        answer: false
+        explanation: "In der Standardsprache steht der Genitiv: „wegen des Staus“. Die Form mit Dativ ist umgangssprachlich."
+      - type: matching
+        id: alt-neu
+        text: "Alte oder umgangssprachliche Form und heutige Standardform: Was gehört zusammen?"
+        pairs:
+          - left: die Zeit, wo alles begann
+            right: die Zeit, als alles begann
+          - left: wegen dem Wetter
+            right: wegen des Wetters
+          - left: er buk
+            right: er backte
+          - left: daß
+            right: dass
+        explanation: "Jedes Paar zeigt einen Wandel: beim Anschlusswort, beim Fall, beim Verb und bei der Schreibung."
+      - type: open-task
+        id: vergleich
+        task: Vergleiche den Märchensatz mit heutigem Deutsch. Beschreibe drei Unterschiede und nenne zu jedem, was
+          sich geändert hat.
+        points:
+          - text: Du nennst „wo“, wo man heute „als“ sagt.
+            source: /wandel/grammatik/#alt
+          - text: Du nennst die Wortstellung „dessen Töchter waren alle schön“ gegenüber „dessen Töchter alle schön waren“.
+            source: /wandel/grammatik/#alt
+          - text: Du nennst „daß“ und „dass“ und die geänderte Rechtschreibung.
+            source: /wandel/grammatik/#alt
+          - text: Du schreibst ganze Sätze.
+            kind: form
+        solution: "1. Der Satz verwendet **wo** für eine Zeit. Heute sagt man meist **als**. 2. Die Wortstellung nach
+          „dessen“ ist wie im Hauptsatz. Heute steht das Verb am Ende: „dessen Töchter alle schön **waren**“. 3. Das
+          Märchen schreibt **daß**. Seit 1996 schreibt man **dass**, weil die Norm geändert wurde."

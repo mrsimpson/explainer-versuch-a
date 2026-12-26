@@ -5,59 +5,78 @@ description: Use for any content work in this app - researching, writing, extend
 
 # Content guide of this app
 
-<!--
-Skeleton. Delete this comment when you fill the guide.
-- When: after the plan is confirmed, before any content. Replace every placeholder comment below; none may remain
-  (`lernapps check`, rule app-content-guide, fails once the plan is in Commit).
-- Keep the headings.
-- Concrete, for an agent without your conversation: files, ids, data files, one example.
-  - No: "Use varied exercises with figures where they help."
-  - Yes: "Every page ends with section `uebung`: one `generated` exercise of pattern 'Ohmsches Gesetz' from
-    `src/data/widerstaende.yaml`, one `matching` of symbols and parts."
-- Content decision changes → update this file in the same commit.
-- Public: no personal data, no goals of one learner.
--->
-
 ## Curriculum
 
-<!-- FILL IN: Land, Schulform, Jahrgang; orientation (Lehrplan: document, issuer, year, address, page and unit per
-part; welcome, not required); where the creator's material differs, and which one the app follows. -->
+Fach Deutsch, Richtstufe 9-10, Deutschland. Kein Lehrplan: Reihenfolge und Kompetenzen folgen der Lernlandkarte
+(`https://lernapps.net/apps/map/deutsch.json`), Strang `deutsch/sprache`. Grundlage ist der Bauauftrag `AUFTRAG.md`.
 
 ## Competencies
 
-<!-- FILL IN: every competency as "Ich kann …", grouped by chapter; per competency: page or round (file, id),
-exercise ids. -->
+| Kapitel (Ordner) | Baustein | Seiten |
+|---|---|---|
+| wandel | `sprachwandel`: Ich kann Gründe für Sprachwandel nennen und an Beispielen erklären. | `woerter`, `grammatik` |
+| dialekt | `dialekt`: Ich kann Merkmale eines Dialekts beschreiben und mit der Standardsprache vergleichen. | `merkmale`, `regler` |
+| stil | `nominalstil-und-verbalstil`: Ich kann beide Stile unterscheiden und Sätze umformen. | `erkennen`, `umformen` |
+| stil | `fachsprache`: Ich kann Merkmale einer Fachsprache in Wortschatz und Satzbau beschreiben. | `fachsprache` |
+| ebenen | `sach-und-beziehungsebene`: Ich kann beide Ebenen unterscheiden und Störungen erklären. | `trennen`, `streit` |
+| einfluss | `manipulation-durch-sprache`: Ich kann Mittel der Beeinflussung erkennen. | `woerter`, `saetze` |
+| abwertung | `diskriminierende-sprache`: Ich kann diskriminierenden Sprachgebrauch und Klischees erkennen und vermeiden. | `muster`, `fair` |
+
+Wiederholungsseite `davor` in wandel (erbwort-lehnwort-fremdwort, bedeutungswandel), dialekt (standard-und-bildungssprache),
+stil (nominalisierung-grossschreiben), ebenen (kommunikationsmodell), einfluss (nachricht-und-kommentar,
+rhetorische-figuren). Kapitel abwertung verweist im Text auf Kapitel einfluss.
 
 ## Content structure
 
-<!-- FILL IN: how a chapter, page or round is built: sections or question groups in order, ids or titles, what
-each holds; length. -->
+Seite: Einstieg (`self-test`, eine Vermutung) · `ziel` („Danach kannst du …“) · ein oder mehrere Abschnitte, die
+erklären (Tabelle, Beispiel, Merke) · `uebung` mit mindestens vier Aufgaben, mindestens eine davon ein eingebauter
+Block; die letzte ist oft ein `open-task`. Jede Seite hat `scope`. Keine Rahmengeschichte.
 
 ## Terminology
 
-<!-- FILL IN: terms used and avoided (why); units, notation; how learners are addressed; glossary terms with
-wording. -->
+Anrede „du“. Feste Wörter: Regler, Pol, Stufe, Merkmal, Wortnetz, Steckbrief, Ursache, Wertung, Sachebene,
+Beziehungsebene, Nominalstil, Verbalstil, Standardsprache, Umgangssprache, Dialekt, Mittel der Beeinflussung.
+Ursachen (genau diese fünf): Sprachkontakt, neue Sache oder Technik, Sprachökonomie, digitale Kommunikation, Wandel der
+Norm. Wertung: aufwertend, neutral, abwertend. Kein Dialekt wird als falsch oder lustig vorgeführt.
 
 ## Exercise patterns
 
-<!-- FILL IN: per pattern: name, competency, archetype form (block or question type, fixed parts, what varies),
-one example (file, id), data file. -->
+| Muster | Baustein | Form |
+|---|---|---|
+| Regler einordnen / fassung / reihe | dialekt, stil, ebenen, einfluss, abwertung | `vue-component: Regler`; `aufgaben` fest (Nummer wählt), Stufen 1-5, `auch` für vertretbare Nachbarstufen |
+| Regler aus Bauplan | nominalstil (`bauplan: stil`), manipulation (`bauplan: einfluss` mit `aussagen`) | `Regler.ts` und `Stil.ts`; Gewicht je Mittel: beschönigendes Wort, Schlagwort, Verallgemeinerung 1, suggestive und rhetorische Frage 2; Stufe = 1 + Summe, höchstens 5 |
+| Wortnetz verbinden / steckbrief | sprachwandel, fachsprache, manipulation, abwertung | `vue-component: Wortnetz`; jede Verbindung hat eine Probe |
+| ZweiEbenen | sach-und-beziehungsebene | `vue-component: ZweiEbenen`, je Ebene drei Deutungen |
+| Umformen auswahl / karten | nominalstil | `vue-component: Umformen`, Baupläne in `Stil.ts`, alle Formen ausgeschrieben |
+| Zuordnen, Auswahl, Richtig-falsch | alle | eingebaute Blöcke |
+| Umschreiben, Erklären | alle | `open-task` mit Punkten zum Selbstprüfen |
+
+Beispiele mit Aufgabennummer (`seed: 1`) gehören zum ersten Eintrag des Vorrats: Wer den ersten Eintrag ändert, passt
+die `examples` an.
 
 ## Figures
 
-<!-- FILL IN: figure kinds and images, for what; conventions (colours, labels, units, orientation, sizes); alt
-texts and captions; image origin and licence. -->
+Keine Bilder. Der Regler und das Wortnetz sind die Darstellungen; Farben nur aus den Variablen der Seite, jede Aussage
+auch als Text.
 
 ## Sources
 
-<!-- FILL IN: sources linked or relied on (Lehrplan, second explanations, videos, articles), how verified, what
-is left out; the creator's material stays local, never committed. -->
+- Lernlandkarte Deutsch (Bausteine).
+- DWDS (dwds.de): Fenster, chillen, Smartphone, Kita, Akku, googeln, liken, backen, melken, wegen, Semmel, Schrippe,
+  Weck, Rundstück, Preisanpassung, Nullwachstum, freisetzen. Geprüft am 26.12.2026.
+- Wikipedia: Brötchen (Regionen), Artikel (Artikel vor Namen im Süden).
+- Froschkönig-Satz (1857): Wortlaut aus dem Gedächtnis, **nicht** am Text geprüft (Wikisource antwortete mit 429).
+- Water, Appel, maken, „Wat maakst du?“, „ick“, „zwee“: nicht an einer eigenen Quelle geprüft.
+- Fachliche Sätze (Masse, Siedepunkt, Myokardinfarkt): Schulwissen, nicht an einer Quelle geprüft.
+- Alle Gruppen in Kapitel abwertung sind erfunden. Die Beispiele hat noch kein zweiter Mensch gegengelesen.
 
 ## Adding a chapter or round
 
-<!-- FILL IN: the steps for a new chapter (explainer) or round (quiz), in order, with the files: competencies,
-content, exercises from the patterns, entry topics, check, commit. -->
+1. Baustein in der Karte prüfen. 2. Ordner mit `chapter.yaml` und Seiten anlegen, in `src/app.yaml` eintragen.
+3. Ein neues Polpaar als `props` an `Regler` geben. 4. Fakten nachschlagen, hier eintragen. 5. `npx vp build`,
+`npx --no -- lernapps check`, Seiten ansehen. 6. Commit.
 
 ## Rules learned from mistakes
 
-<!-- FILL IN: one line per rule with the mistake it came from. "None yet." until the first. -->
+- Ein Export `show` in der Logik einer Komponente verlangt auch `template`, `params` und `mistakes`; deshalb heißt er `asText`.
+- Typen der `props` als ausgeschriebene Literale, nicht aus `typeof LISTE[number]` abgeleitet.

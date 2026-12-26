@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Warum neue Wörter entstehen
+description: Vier Ursachen des Sprachwandels an Wörtern erkennen.
+competencies:
+  - sprachwandel
+scope:
+  "Die Seite lehrt vier Ursachen, warum Wörter neu entstehen oder sich ändern: Sprachkontakt (Fenster aus lateinisch
+  fenestra, chillen aus englisch to chill), neue Sachen oder Technik (Smartphone), Sprachökonomie, also Kürzen (Kita,
+  Akku, Uni), und digitale Kommunikation (googeln, liken). Oft wirken zwei Ursachen zusammen."
+blocks:
+  - type: self-test
+    question: "Was glaubst du: Woher kommt das Wort „Fenster“?"
+    options:
+      - text: Aus dem Lateinischen
+        correct: true
+        info: Es stammt von „fenestra“.
+      - text: Aus dem Englischen
+        correct: false
+        info: Das Wort ist viel älter als der heutige Einfluss des Englischen.
+      - text: Es ist schon immer deutsch.
+        correct: false
+        info: Es klingt so, wurde aber übernommen.
+    right: Ja. Auf dieser Seite siehst du, warum Sprachen Wörter übernehmen.
+    wrong: Lies unten nach, was Sprachkontakt ist.
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text: Sprache ändert sich ständig. **Danach kannst du** vier Ursachen nennen und bei einem Wort erklären, welche
+          dahintersteckt.
+  - type: section
+    id: regel
+    title: Vier Ursachen
+    blocks:
+      - type: table
+        caption: Welche Frage führt zur Ursache?
+        header:
+          - Ursache und Frage
+          - Beispiele
+        rows:
+          - - "**Sprachkontakt:** Kam das Wort von außen?"
+            - Fenster (Latein), chillen (Englisch)
+          - - "**Neue Sache oder Technik:** Gab es die Sache vorher nicht?"
+            - Smartphone
+          - - "**Sprachökonomie:** Ist es kürzer geworden?"
+            - Kita, Akku
+          - - "**Digitale Kommunikation:** Ist es im Netz entstanden?"
+            - googeln, liken
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: "Oft wirken zwei Ursachen zusammen. „liken“ kommt aus dem Englischen **und** entstand im Netz. Frag
+              dann: Was hat das neue Wort nötig gemacht?"
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: steckbrief
+        component: Wortnetz
+        props:
+          modus: steckbrief
+          eintraege:
+            - wort: googeln
+              satz: Ich google das kurz.
+              zeit:
+                - wann: früher
+                  was: Man schlug in Büchern nach.
+                - wann: mit dem Internet
+                  was: Die Suchmaschine Google wird viel genutzt.
+                - wann: heute
+                  was: Aus dem Namen ist das Verb „googeln“ geworden.
+              ursache: digitale Kommunikation
+            - wort: Kita
+              satz: Mein Bruder geht in die Kita.
+              zeit:
+                - wann: früher
+                  was: Man sagte „Kindertagesstätte“.
+                - wann: heute
+                  was: Man sagt meist „Kita“.
+              ursache: Sprachökonomie
+            - wort: Fenster
+              satz: Mach bitte das Fenster zu.
+              herkunft: aus lateinisch „fenestra“
+              zeit:
+                - wann: sehr früh
+                  was: Die Sprache übernimmt das lateinische Wort.
+                - wann: heute
+                  was: Kaum jemand merkt, dass es aus dem Latein stammt.
+              ursache: Sprachkontakt
+            - wort: Smartphone
+              satz: Mein Smartphone ist leer.
+              zeit:
+                - wann: früher
+                  was: Ein Telefon konnte nur telefonieren.
+                - wann: neues Gerät
+                  was: Ein Telefon ist zugleich ein kleiner Computer. Es braucht einen Namen.
+              ursache: neue Sache oder Technik
+            - wort: chillen
+              satz: Am Wochenende will ich chillen.
+              herkunft: aus englisch „to chill (out)“
+              zeit:
+                - wann: vorher
+                  was: Man sagte „sich entspannen“.
+                - wann: heute
+                  was: In der Umgangssprache sagt man auch „chillen“.
+              ursache: Sprachkontakt
+            - wort: Akku
+              satz: Der Akku hält nicht lange.
+              zeit:
+                - wann: früher
+                  was: Man sagte „Akkumulator“.
+                - wann: heute
+                  was: Man sagt „Akku“.
+              ursache: Sprachökonomie
+            - wort: liken
+              satz: Hast du das Video gelikt?
+              herkunft: aus englisch „to like“ (mögen)
+              zeit:
+                - wann: früher
+                  was: "Man sagte: „Das gefällt mir.“"
+                - wann: soziale Netzwerke
+                  was: Man tippt auf einen Knopf. Dafür entsteht ein Verb.
+              ursache: digitale Kommunikation
+        examples:
+          accepted:
+            - answer:
+                ursache: digitale Kommunikation
+              seed: 1
+          rejected:
+            - answer:
+                ursache: Sprachökonomie
+              seed: 1
+      - type: matching
+        id: zuordnen
+        text: Welche Ursache passt?
+        pairs:
+          - left: "„Tablet“: ein flacher Computer, den es vorher nicht gab"
+            right: neue Sache oder Technik
+          - left: „Uni“ statt „Universität“
+            right: Sprachökonomie
+          - left: „Pizza“, aus Italien mitgebracht
+            right: Sprachkontakt
+          - left: "„entfolgen“: in einem Netzwerk nicht mehr folgen"
+            right: digitale Kommunikation
+        explanation: "Frag jedes Mal: Kam es von außen, ist die Sache neu, wurde gekürzt, oder entstand es im Netz?"
+      - type: multiple-choice
+        id: gekuerzt
+        text: Welche Wörter sind durch Kürzen entstanden?
+        options:
+          - text: Bus
+            correct: true
+            info: Kurz für „Omnibus“.
+          - text: Auto
+            correct: true
+            info: Kurz für „Automobil“.
+          - text: Fenster
+            correct: false
+            info: Es wurde aus dem Latein übernommen, nicht gekürzt.
+          - text: Uni
+            correct: true
+            info: Kurz für „Universität“.
+        explanation: "Sprachökonomie: Was oft gesagt wird, wird gern kurz."
+      - type: single-choice
+        id: grund
+        text: Aus „Fahrrad“ wird im Gespräch oft nur „Rad“. Warum?
+        options:
+          - text: Weil kurze Formen Mühe sparen.
+            correct: true
+            info: Das ist Sprachökonomie.
+          - text: Weil das Wort aus einer anderen Sprache kommt.
+            correct: false
+            info: „Rad“ kommt aus keiner Fremdsprache neu dazu.
+          - text: Weil es eine neue Erfindung bezeichnet.
+            correct: false
+            info: Das Fahrrad gab es schon unter dem langen Namen.
+        explanation: Die Sache bleibt gleich, nur das Wort wird kürzer.

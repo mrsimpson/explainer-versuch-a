@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Kurz wiederholt: Erbwort, Lehnwort, Fremdwort und Bedeutungswandel."
+recap:
+  - deutsch/erbwort-lehnwort-fremdwort
+  - deutsch/bedeutungswandel
+scope: "Wiederholung vor dem Kapitel Sprachwandel: Erbwörter gab es schon immer in der Sprache, Lehnwörter wurden
+  aus einer anderen Sprache übernommen und angepasst, Fremdwörter sieht man die fremde Herkunft noch an. Beim Bedeutungswandel
+  bleibt das Wort, aber seine Bedeutung ändert sich."
+blocks:
+  - type: text
+    text: |-
+      Kannst du das schon?
+
+      - **Erbwort, Lehnwort, Fremdwort:** Ich kann Erbwörter, Lehnwörter und Fremdwörter unterscheiden und Wörter aus anderen Sprachen erkennen.
+      - **Bedeutungswandel:** Ich kann an Beispielen zeigen, wie sich die Bedeutung von Wörtern im Lauf der Zeit verändert hat.
+  - type: self-test
+    question: „Mauer“ kommt vom lateinischen „murus“ und klingt heute ganz deutsch. Was ist „Mauer“?
+    options:
+      - text: Ein Lehnwort
+        correct: true
+        info: Es ist übernommen und in Laut und Schreibung angepasst.
+      - text: Ein Erbwort
+        correct: false
+        info: Ein Erbwort wurde nicht aus einer anderen Sprache übernommen.
+      - text: Ein Fremdwort
+        correct: false
+        info: Einem Fremdwort sieht man die fremde Herkunft noch an.
+    right: "Ja: übernommen und angepasst, also ein Lehnwort."
+    wrong: "Frag dich: Kommt das Wort von außen, und merkt man das noch?"
+  - type: self-test
+    question: „Geil“ bedeutete früher unter anderem „üppig“, heute in der Jugendsprache oft „großartig“. Was ist hier
+      passiert?
+    options:
+      - text: Die Bedeutung hat sich gewandelt.
+        correct: true
+        info: Das Wort ist geblieben, die Bedeutung nicht.
+      - text: Ein neues Wort ist entstanden.
+        correct: false
+        info: Die Form des Wortes ist gleich geblieben.
+    right: "Ja: Bedeutungswandel."
+    wrong: Das Wort sieht noch genauso aus. Was hat sich geändert?
