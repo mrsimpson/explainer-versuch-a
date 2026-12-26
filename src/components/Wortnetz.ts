@@ -67,8 +67,8 @@ export interface Task extends Eintrag {
 
 export interface Answer {
   verbindungen?: string[];
-  ursache?: string;
-  wertung?: string;
+  ursache?: string | undefined;
+  wertung?: string | undefined;
 }
 
 export function generate(seed: number, props: Props): Task {

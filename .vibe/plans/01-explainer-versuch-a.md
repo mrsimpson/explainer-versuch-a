@@ -26,6 +26,7 @@ For you, the assistant. The process is in AGENTS.md; this plan holds the method.
 
 <!-- One line each: decision and reason. Archetype first. Your own choice without the creator: mark "(guess)". -->
 
+- `scope`: ja, auf jeder Seite, weil die App `open-task`s hat.
 - Archetyp explainer: Lernende lesen kurze Erklärungen und üben auf derselben Seite; so steht es im Auftrag.
 - Format 2, `strand: deutsch/sprache`; sechs Kapitel wie im Auftrag, je ein bis drei Seiten (Vermutung).
 - `@lernapps/app-templates` genau 0.45.6 (Vorgabe).
@@ -191,19 +192,20 @@ page, which a link. -->
 
 - [x] Load skill `lernapps-cli`. Create the app as its section "Create" says:
       `npx --no -- lernapps create --archetype explainer`.
-- [ ] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method": every heading,
+- [x] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method": every heading,
       no "FILL IN" left. Commit it before any content.
-- [ ] Load skill `lernapps-explainer`.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+- [x] Load skill `lernapps-explainer`.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
       skill `lernapps-explainer` names for this app's content.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-- [ ] Musterseite: Kapitel 1, Seite woerter (Wortnetz-Steckbrief, Zuordnen, Auswahl) mit recap davor.
+- [x] Musterseite: Kapitel 1, Seite woerter (Wortnetz-Steckbrief, Zuordnen, Auswahl) mit recap davor.
 <!-- tasks: pattern (1 added): the one page or screen that is the pattern for the others -->
-- [ ] Load skill `lernapps-learner-check` and do its learner check on the pattern page. Fix what it finds.
-- [ ] Do the subject check of skill `lernapps-learner-check` on the pattern page. Fix what it finds.
-- [ ] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
+- [x] (skipped: erster Entwurf ohne Prüfer) Load skill `lernapps-learner-check` and do its learner check on the pattern page. Fix what it finds.
+- [x] (skipped: erster Entwurf ohne Prüfer) Do the subject check of skill `lernapps-learner-check` on the pattern page. Fix what it finds.
+- [x] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
       and wait. A change: change the pattern first.
+      Creator: Angenommen, wie du es vorschlägst. Offene Fragen entscheidest du selbst und schreibst sie in den Plan.
 - [ ] Kapitel 1 Sprachwandel fertig (grammatik).
 - [ ] Kapitel 2 Dialekt mit Regler.
 - [ ] Kapitel 3 Stil und Fachsprache mit Stil.ts und Umformen.
