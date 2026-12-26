@@ -109,6 +109,19 @@ blocks:
                 - text: In der 9c sitzen nur Nieten.
                   stufe: 5
                   merkmal: Alle werden beschimpft.
+            - text: Drei Fassungen über die Fans des FC Wolkenkuckucksheim.
+              stufe: 3
+              merkmal: Ein pauschales Urteil, aber ohne Schimpfwort.
+              fassungen:
+                - text: Am Samstag sangen etwa 200 Fans.
+                  stufe: 1
+                  merkmal: Zahl und Zeit, kein Urteil.
+                - text: Die Fans dort sind eben anstrengend.
+                  stufe: 3
+                  merkmal: Ein Urteil über alle.
+                - text: Die Fans dort sind Abschaum.
+                  stufe: 5
+                  merkmal: Alle werden beschimpft.
         examples:
           accepted:
             - answer: 0

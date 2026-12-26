@@ -4,7 +4,7 @@
 archetype: explainer
 phase: code
 prePushFailures: 0
-failedChecks: { checks-pass: 1 }
+failedChecks: { checks-pass: 3 }
 ---
 
 # Plan: explainer-versuch-a, first version
@@ -72,6 +72,13 @@ For you, the assistant. The process is in AGENTS.md; this plan holds the method.
 **Quellen:** Wikipedia (de), DWDS, Atlas zur deutschen Alltagssprache; je Beispiel unten unter „Geprüfte Fakten“.
 
 **Stand der Checkpoints:** Die Rechteprüfung der Sitzung hatte das Eintragen der vorab festgelegten Antwort zuerst abgelehnt. Der Mensch hat danach genau diesen Aufruf erlaubt; seitdem sind die Checkpoints mit ihm eingetragen.
+
+**Nach dem Bauen notiert:**
+
+- Die deutschen Bedienwörter und Rückmeldungen der Komponenten stehen im Code, nicht in Inhalt oder Meldungsdateien (Abweichung von „Texts via props“; die App ist nur deutsch).
+- Die Komponenten exportieren `template`, `params` und `mistakes` nicht; der Tutor bekommt die Aufgaben über `describe`.
+- Ungeprüft: Wortlaut des Froschkönig-Satzes; Water, Appel, maken und die übrigen Dialektsätze; fachliche Beispielsätze. Die Beispiele in Kapitel 6 hat noch kein zweiter Mensch gegengelesen.
+- Keine Prüfer (Learner, Subject, Whole-app Check): erster Entwurf.
 
 ## Explore
 
@@ -207,11 +214,11 @@ page, which a link. -->
       and wait. A change: change the pattern first.
       Creator: Angenommen, wie du es vorschlägst. Offene Fragen entscheidest du selbst und schreibst sie in den Plan.
 - [x] Kapitel 1 Sprachwandel fertig (grammatik).
-- [ ] Kapitel 2 Dialekt mit Regler.
-- [ ] Kapitel 3 Stil und Fachsprache mit Stil.ts und Umformen.
-- [ ] Kapitel 4 Sach- und Beziehungsebene mit ZweiEbenen.
-- [ ] Kapitel 5 Manipulation durch Sprache.
-- [ ] Kapitel 6 Diskriminierende Sprache.
+- [x] Kapitel 2 Dialekt mit Regler.
+- [x] Kapitel 3 Stil und Fachsprache mit Stil.ts und Umformen.
+- [x] Kapitel 4 Sach- und Beziehungsebene mit ZweiEbenen.
+- [x] Kapitel 5 Manipulation durch Sprache.
+- [x] Kapitel 6 Diskriminierende Sprache.
 <!-- tasks: pages (6 added): the other pages or screens, after the pattern -->
 - [ ] Update the content guide so that it describes the app as built (`app-content-matches`).
 - [ ] Run `npx --no -- lernapps check` until it passes.

@@ -54,6 +54,9 @@ Norm. Wertung: aufwertend, neutral, abwertend. Kein Dialekt wird als falsch oder
 Beispiele mit Aufgabennummer (`seed: 1`) gehören zum ersten Eintrag des Vorrats: Wer den ersten Eintrag ändert, passt
 die `examples` an.
 
+Vorrat je Aufgabe: meist 2 bis 8 Einträge; „Neue Aufgabe“ geht ihn der Reihe nach durch. Hilfsmodul `Zufall.ts`
+(Reihenfolge aus der Aufgabennummer). Die Komponenten tragen ihre deutschen Bedienwörter selbst, nicht in den `props`.
+
 ## Figures
 
 Keine Bilder. Der Regler und das Wortnetz sind die Darstellungen; Farben nur aus den Variablen der Seite, jede Aussage

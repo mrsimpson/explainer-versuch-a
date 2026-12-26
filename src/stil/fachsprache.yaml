@@ -226,6 +226,19 @@ blocks:
                 - text: Es liegt eine Radiusfraktur vor.
                   stufe: 5
                   merkmal: Fachwort.
+            - text: Jemand erklärt einem Kind, warum es eine Brille bekommt.
+              stufe: 1
+              merkmal: Für ein Kind zählen Alltagswörter.
+              fassungen:
+                - text: Du siehst Sachen weit weg nur verschwommen.
+                  stufe: 1
+                  merkmal: Alltagswörter, direkt angesprochen.
+                - text: Du bist kurzsichtig.
+                  stufe: 3
+                  merkmal: Ein Fachwort, das viele kennen.
+                - text: Es liegt eine Myopie vor.
+                  stufe: 5
+                  merkmal: Fachwort, niemand wird angesprochen.
         examples:
           accepted:
             - answer: 2

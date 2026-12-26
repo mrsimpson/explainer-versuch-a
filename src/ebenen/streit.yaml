@@ -108,6 +108,19 @@ blocks:
                 - text: Dir ist auch alles egal, was mich stört!
                   stufe: 5
                   merkmal: Nur noch Vorwurf.
+            - text: Jemand will, dass die Musik leiser wird.
+              stufe: 5
+              merkmal: Hier wird nur die Person angegriffen.
+              fassungen:
+                - text: Die Musik ist laut.
+                  stufe: 1
+                  merkmal: Nur die Sache.
+                - text: Die Musik ist mal wieder viel zu laut.
+                  stufe: 3
+                  merkmal: Sache und Vorwurf.
+                - text: Du denkst wirklich nur an dich!
+                  stufe: 5
+                  merkmal: Die Musik kommt gar nicht mehr vor.
         examples:
           accepted:
             - answer: 0
