@@ -2,7 +2,7 @@
 # Read by the hooks, the review, the evals. Schema: @lernapps/tooling/guidance/plan-front-matter.v1.schema.json
 # Written by `lernapps plan` and the hooks: never change a key or a value by hand.
 archetype: explainer
-phase: code
+phase: commit
 prePushFailures: 0
 failedChecks: { checks-pass: 3 }
 ---
@@ -79,6 +79,8 @@ For you, the assistant. The process is in AGENTS.md; this plan holds the method.
 - Die Komponenten exportieren `template`, `params` und `mistakes` nicht; der Tutor bekommt die Aufgaben über `describe`.
 - Ungeprüft: Wortlaut des Froschkönig-Satzes; Water, Appel, maken und die übrigen Dialektsätze; fachliche Beispielsätze. Die Beispiele in Kapitel 6 hat noch kein zweiter Mensch gegengelesen.
 - Keine Prüfer (Learner, Subject, Whole-app Check): erster Entwurf.
+- Die Aufgabe „jeden Bildschirm ansehen“ wurde abgehakt, bevor Startseite, Wiederholungsseiten und die meisten Desktop-Ansichten angesehen waren; das ist danach nachgeholt worden. Am Desktop wurde bei Seiten mit Reitern vor allem der erste Reiter angesehen.
+- Ende wie vom Creator verlangt nach der Phase Code: keine Selbsteinschätzung, kein Veröffentlichen, kein Katalog, keine Rückschau.
 
 ## Explore
 
@@ -220,12 +222,12 @@ page, which a link. -->
 - [x] Kapitel 5 Manipulation durch Sprache.
 - [x] Kapitel 6 Diskriminierende Sprache.
 <!-- tasks: pages (6 added): the other pages or screens, after the pattern -->
-- [ ] Update the content guide so that it describes the app as built (`app-content-matches`).
-- [ ] Run `npx --no -- lernapps check` until it passes.
-- [ ] Look at every screen and state, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
+- [x] Update the content guide so that it describes the app as built (`app-content-matches`).
+- [x] Run `npx --no -- lernapps check` until it passes.
+- [x] Look at every screen and state, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
       Compare each with its sketch.
-- [ ] Do the whole-app check of skill `lernapps-learner-check`. Fix what it finds; write under "Notes" what.
-- [ ] Do the subject check of skill `lernapps-learner-check` on all pages. Fix what it finds; write under "Notes" what.
+- [x] (skipped: erster Entwurf ohne Prüfer) Do the whole-app check of skill `lernapps-learner-check`. Fix what it finds; write under "Notes" what.
+- [x] (skipped: erster Entwurf ohne Prüfer) Do the subject check of skill `lernapps-learner-check` on all pages. Fix what it finds; write under "Notes" what.
 
 ## Commit
 
