@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A scale between two poles with five steps: the input of a task, its logic in Regler.ts.
 import { computed, ref, useId } from "vue";
-import { generate, type Answer, type Aufgabe, type Aussage } from "./Regler.ts";
+import { generate, zitat, type Answer, type Aufgabe, type Aussage } from "./Regler.ts";
 
 const props = defineProps<{
   modus: "einordnen" | "fassung" | "reihe";
@@ -49,7 +49,7 @@ function move(place: number, by: number): void {
 
     <fieldset v-if="task.modus === 'einordnen'">
       <legend>Auf welche Stufe gehört diese Äußerung zwischen „{{ links }}“ und „{{ rechts }}“?</legend>
-      <p class="regler-aeusserung">„{{ task.text }}“</p>
+      <p class="regler-aeusserung">{{ zitat(task.text) }}</p>
       <div class="regler-stufen">
         <label v-for="(name, index) in stufen" :key="index" :class="{ an: chosen === index + 1 }">
           <input type="radio" :name="id" :checked="chosen === index + 1" @change="choose(index + 1)" />

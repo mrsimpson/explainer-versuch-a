@@ -114,6 +114,11 @@ function built(seed: number, props: Props): { text: string; stufe: number; merkm
   return { text, stufe: Math.min(5, 1 + sum), merkmal };
 }
 
+/** Puts a statement in quotation marks, unless it already quotes someone itself. */
+export function zitat(text: string): string {
+  return text.includes("„") ? text : `„${text}“`;
+}
+
 export function generate(seed: number, props: Props): Task {
   if (props.bauplan) {
     const { text, stufe, merkmal } = built(seed, props);
@@ -166,7 +171,7 @@ export function reason(task: Task, answer: Answer, props: Props, _lang?: string)
     const first = answer.find((index, place) => right[place] !== index);
     const fassung = first === undefined ? undefined : task.fassungen[first];
     return fassung
-      ? `„${fassung.text}“ steht noch nicht richtig. Achte auf dieses Merkmal: ${fassung.merkmal}`
+      ? `${zitat(fassung.text)} steht noch nicht richtig. Achte auf dieses Merkmal: ${fassung.merkmal}`
       : undefined;
   }
   if (typeof answer !== "number") return undefined;
@@ -180,8 +185,8 @@ export function reason(task: Task, answer: Answer, props: Props, _lang?: string)
 const stepName = (n: number, props: Props) => `Stufe ${n} (${props.stufen[n - 1] ?? ""})`;
 
 export function asText(answer: Answer, task: Task, props: Props, _lang?: string): string {
-  if (Array.isArray(answer)) return answer.map((i) => `„${task.fassungen[i]?.text ?? ""}“`).join(", ");
-  if (task.modus === "fassung") return `„${task.fassungen[answer]?.text ?? ""}“`;
+  if (Array.isArray(answer)) return answer.map((i) => zitat(task.fassungen[i]?.text ?? "")).join(", ");
+  if (task.modus === "fassung") return zitat(task.fassungen[answer]?.text ?? "");
   return stepName(answer, props);
 }
 
@@ -191,7 +196,7 @@ export function describe(task: Task, props: Props, lang: string): { task: string
   const answer = asText(solution(task), task, props, lang);
   if (task.modus === "einordnen")
     return {
-      task: `${scale} Auf welche Stufe gehört diese Äußerung?\n\n„${task.text}“`,
+      task: `${scale} Auf welche Stufe gehört diese Äußerung?\n\n${zitat(task.text)}`,
       solution: `${answer}. ${task.merkmal}`,
     };
   if (task.modus === "fassung")
