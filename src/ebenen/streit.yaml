@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Wenn es knirscht
+description: Störungen mit den zwei Ebenen erklären und Äußerungen umschreiben.
+competencies:
+  - sach-und-beziehungsebene
+scope: "Die Seite lehrt, Störungen im Gespräch zu erklären: Eine Person spricht die Sache an, die andere hört die
+  Beziehung, oder ein Streit über eine Kleinigkeit ist eigentlich ein Streit über die Beziehung. Beim Umschreiben
+  bleibt die Sache, Vorwurfswörter wie immer und schon wieder fallen weg, dazu kommen eine Ich-Aussage und eine
+  Bitte."
+blocks:
+  - type: self-test
+    question: "A: „Der Müll ist voll.“ B: „Ich bin doch nicht dein Diener!“ Worauf antwortet B?"
+    options:
+      - text: Auf die Beziehungsebene
+        correct: true
+        info: B hört eine Anweisung von oben herab.
+      - text: Auf die Sachebene
+        correct: false
+        info: Über den Müll selbst sagt B nichts.
+    right: Richtig.
+    wrong: Sagt B etwas über den Müll?
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text: "**Danach kannst du** erklären, warum ein Gespräch kippt, und eine Äußerung so umschreiben, dass die Sache
+          bleibt und die Beziehung nicht leidet."
+  - type: section
+    id: regel
+    title: So schreibst du um
+    blocks:
+      - type: table
+        caption: Vorher und nachher
+        header:
+          - vorher
+          - nachher
+        rows:
+          - - „Du lässt immer alles liegen!“
+            - „Deine Jacke liegt auf dem Stuhl. Ich möchte mich setzen. Kannst du sie bitte wegräumen?“
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text:
+              Nenne die Sache genau, sag, was du brauchst, und bitte um etwas. Lass „immer“, „nie“ und „schon wieder“
+              weg.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: streit
+        component: Regler
+        props:
+          modus: einordnen
+          links: Sachebene
+          rechts: Beziehungsebene
+          stufen: &id001
+            - nur die Sache
+            - vor allem Sache
+            - beides gleich
+            - vor allem Beziehung
+            - nur die Beziehung
+          aufgaben:
+            - text: "A: „Wann fährt der Bus?“ B: „Um Viertel nach.“"
+              stufe: 1
+              merkmal: Frage und Antwort drehen sich nur um die Uhrzeit.
+            - text: "A: „Du hörst mir nie zu.“ B: „Doch, du redest nur zu viel!“"
+              stufe: 5
+              auch:
+                - 4
+              merkmal: Beide greifen die Person an, eine Sache wird nicht genannt.
+            - text: "A: „Wir haben noch kein Plakat.“ B: „Du hättest ja auch mal anfangen können.“"
+              stufe: 4
+              auch:
+                - 3
+              merkmal: Eine Sache ist da (das Plakat), B macht daraus einen Vorwurf.
+            - text: "A: „Die Arbeit ist in Mathe Freitag.“ B: „Danke. Du bist aber gut informiert.“"
+              stufe: 2
+              merkmal: Vor allem Information, nebenbei ein freundliches Lob.
+        examples:
+          accepted:
+            - answer: 1
+              seed: 1
+          rejected:
+            - answer: 5
+              seed: 1
+      - type: vue-component
+        id: fassung
+        component: Regler
+        props:
+          modus: fassung
+          links: Sachebene
+          rechts: Beziehungsebene
+          stufen: *id001
+          aufgaben:
+            - text: Jemand will sagen, dass das Fahrrad im Weg steht.
+              stufe: 1
+              merkmal: Die sachliche Fassung nennt nur die Lage.
+              fassungen:
+                - text: Dein Fahrrad steht vor der Kellertür.
+                  stufe: 1
+                  merkmal: Nur die Sache.
+                - text: Dein Fahrrad steht schon wieder im Weg.
+                  stufe: 3
+                  merkmal: Sache und ein Vorwurf.
+                - text: Dir ist auch alles egal, was mich stört!
+                  stufe: 5
+                  merkmal: Nur noch Vorwurf.
+        examples:
+          accepted:
+            - answer: 0
+              seed: 1
+          rejected:
+            - answer: 2
+              seed: 1
+      - type: single-choice
+        id: stoerung
+        text: "A: „Du hast ja Sauce am Pulli.“ B wird wütend. Was erklärt die Störung am besten?"
+        options:
+          - text: B hört Spott auf der Beziehungsebene, A meinte vielleicht nur die Sache.
+            correct: true
+            info: Sender und Empfänger legen verschiedene Ebenen in denselben Satz.
+          - text: B hat die Wörter akustisch nicht verstanden.
+            correct: false
+            info: B reagiert auf den Inhalt.
+          - text: A hat die Sachebene vergessen.
+            correct: false
+            info: Die Sache, die Sauce, ist genannt.
+        explanation: Störungen entstehen, wenn eine Person die andere Ebene hört.
+      - type: open-task
+        id: umschreiben
+        task: "Schreibe um, sodass die Sache bleibt und die Beziehung nicht leidet: „Du hast schon wieder meinen Stift
+          genommen, du klaust immer alles!“"
+        points:
+          - text: Du nennst die Sache genau (der Stift).
+            source: /ebenen/streit/#regel
+          - text: Du lässt Wörter wie „schon wieder“ und „immer“ weg.
+            source: /ebenen/trennen/#regel
+          - text: Du sagst, was du brauchst, und bittest um etwas.
+            source: /ebenen/streit/#regel
+          - text: Du schreibst so, wie man es wirklich sagen würde.
+            kind: form
+        solution: Du hast meinen Stift. Ich brauche ihn gerade für die Aufgabe. Gib ihn mir bitte zurück und frag beim
+          nächsten Mal vorher.

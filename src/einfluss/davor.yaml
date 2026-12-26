@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Kurz wiederholt: Nachricht und Kommentar, rhetorische Figuren."
+recap:
+  - deutsch/nachricht-und-kommentar
+  - deutsch/rhetorische-figuren
+scope: "Wiederholung vor dem Kapitel Manipulation: Eine Nachricht informiert, ein Kommentar wertet. Rhetorische
+  Figuren wie Anapher, Klimax, Antithese und rhetorische Frage verstärken eine Wirkung."
+blocks:
+  - type: text
+    text: |-
+      Kannst du das schon?
+
+      - **Nachricht und Kommentar:** Ich kann Nachricht und Kommentar unterscheiden und erkennen, wo ein Text informiert und wo er wertet.
+      - **Rhetorische Figuren:** Ich kann rhetorische Figuren wie Anapher, Alliteration, Klimax, Antithese und rhetorische Frage erkennen und ihre Wirkung erklären.
+  - type: self-test
+    question: „Die Stadt plant leider viel zu wenig Radwege.“ Nachricht oder Kommentar?
+    options:
+      - text: Kommentar
+        correct: true
+        info: „leider“ und „viel zu wenig“ werten.
+      - text: Nachricht
+        correct: false
+        info: Eine Nachricht würde nicht werten.
+    right: Ja.
+    wrong: Welche Wörter werten?
+  - type: self-test
+    question: „Wir wollen Ruhe, wir wollen Ordnung, wir wollen Zukunft!“ Welche Figur ist das?
+    options:
+      - text: Anapher
+        correct: true
+        info: Gleicher Satzanfang.
+      - text: Antithese
+        correct: false
+        info: Dafür fehlt ein Gegensatz.
+    right: "Richtig: Anapher."
+    wrong: Achte auf die Satzanfänge.

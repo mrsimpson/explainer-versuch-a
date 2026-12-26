@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Fair formulieren
+description: Äußerungen auf dem Regler einordnen und genau statt pauschal formulieren.
+competencies:
+  - diskriminierende-sprache
+scope: "Die Seite lehrt, Äußerungen auf der Skala von sachlich bis abwertend einzuordnen und fair zu formulieren.
+  Prüffragen: Wird über einen Menschen oder eine Gruppe gesprochen? Wird beschrieben oder bewertet? Umschreiben
+  heißt: eine Person oder Sache genau benennen, ohne pauschales Urteil und ohne Klischee."
+blocks:
+  - type: self-test
+    question: „Mika hat beim Fest zweimal laut gerufen.“ Beschreibung oder Bewertung?
+    options:
+      - text: Beschreibung
+        correct: true
+        info: Es steht nur da, was geschah.
+      - text: Bewertung
+        correct: false
+        info: Kein Wort sagt, ob das gut oder schlecht ist.
+    right: Richtig.
+    wrong: Steht irgendwo ein Urteil?
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text: "**Danach kannst du** abwertende Äußerungen erkennen und in genaue, faire umschreiben."
+  - type: section
+    id: regel
+    title: Zwei Prüffragen
+    blocks:
+      - type: table
+        caption: So prüfst du
+        header:
+          - Frage
+          - Faire Antwort
+        rows:
+          - - Ein Mensch oder eine Gruppe?
+            - Sprich über die Person, die etwas getan hat.
+          - - Beschreibung oder Bewertung?
+            - Sag, was geschah, statt wie „die“ sind.
+      - type: example
+        title: Umschreiben
+        blocks:
+          - type: text
+            text: |-
+              **Vorher:** Die Fans vom FC Wolkenkuckucksheim sind doch alle Randalierer.
+
+              **Nachher:** Beim Spiel am Samstag hat ein Fan eine Bank umgeworfen.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: regler
+        component: Regler
+        props:
+          modus: einordnen
+          links: sachlich
+          rechts: abwertend
+          stufen: &id001
+            - sachlich
+            - leicht gefärbt
+            - wertend
+            - deutlich abwertend
+            - verletzend
+          aufgaben:
+            - text: Ein Fan hat beim Spiel eine Bank umgeworfen.
+              stufe: 1
+              merkmal: Eine Person, ein Vorgang, kein Urteil.
+            - text: Diese Fans sind manchmal etwas laut.
+              stufe: 2
+              auch:
+                - 3
+              merkmal: Ein leichtes Urteil über eine Gruppe, abgeschwächt durch „manchmal“.
+            - text: Die Fans vom FC Wolkenkuckucksheim benehmen sich nie.
+              stufe: 4
+              auch:
+                - 3
+              merkmal: "„nie“ über die ganze Gruppe: eine Verallgemeinerung."
+            - text: Die Zorkianer sind ein elendes Pack.
+              stufe: 5
+              merkmal: Eine ganze Gruppe wird mit einem Schimpfwort abgewertet.
+        examples:
+          accepted:
+            - answer: 1
+              seed: 1
+          rejected:
+            - answer: 5
+              seed: 1
+      - type: vue-component
+        id: fassung
+        component: Regler
+        props:
+          modus: fassung
+          links: sachlich
+          rechts: abwertend
+          stufen: *id001
+          aufgaben:
+            - text: Drei Fassungen über die Klasse 9c.
+              stufe: 1
+              merkmal: Sachlich nennt, was wann geschah.
+              fassungen:
+                - text: Am Dienstag fehlten in der 9c drei Hausaufgaben.
+                  stufe: 1
+                  merkmal: Zahlen und Zeit, kein Urteil.
+                - text: Die 9c ist nicht so fleißig.
+                  stufe: 3
+                  merkmal: Ein pauschales Urteil.
+                - text: In der 9c sitzen nur Nieten.
+                  stufe: 5
+                  merkmal: Alle werden beschimpft.
+        examples:
+          accepted:
+            - answer: 0
+              seed: 1
+          rejected:
+            - answer: 2
+              seed: 1
+      - type: single-choice
+        id: gruppe
+        text: Was macht „Die aus Zork klauen alle.“ fair?
+        options:
+          - text: Man nennt stattdessen, wer was wann getan hat.
+            correct: true
+            info: So wird niemand wegen der Gruppe verdächtigt.
+          - text: Man sagt „fast alle“.
+            correct: false
+            info: Das verallgemeinert noch immer.
+          - text: Man sagt es leiser.
+            correct: false
+            info: Der Inhalt bleibt gleich.
+        explanation: Fair ist, genau über eine Person und eine Sache zu sprechen.
+      - type: open-task
+        id: umschreiben
+        task: "Schreibe fair um: „Die Neuen aus der Parallelklasse sind alle eingebildet.“ Denk an eine konkrete Situation."
+        points:
+          - text: Du sprichst über einen Menschen oder eine Situation statt über eine ganze Gruppe.
+            source: /abwertung/fair/#regel
+          - text: Du beschreibst, was geschah, ohne Schimpfwort.
+            source: /abwertung/fair/#regel
+          - text: Du nutzt kein Klischee.
+            source: /abwertung/muster/#muster
+          - text: Du schreibst in ein bis zwei Sätzen.
+            kind: form
+        solution: Gestern hat Kim aus der Parallelklasse beim Gruppenprojekt nicht zugehört, als ich etwas vorgeschlagen
+          habe.

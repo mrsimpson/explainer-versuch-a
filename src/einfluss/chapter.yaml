@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Manipulation durch Sprache
+summary: Wie Wörter und Sätze eine Meinung lenken.
+pages:
+  - davor
+  - woerter
+  - saetze

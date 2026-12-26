@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Sätze umformen
+description: Vom Verbalstil in den Nominalstil und zurück.
+competencies:
+  - nominalstil-und-verbalstil
+scope: "Die Seite lehrt das Umformen: Aus dem Verb wird ein Nomen, das Subjekt steht danach im Genitiv, aus dem
+  Zeitwort nachdem, bevor oder während wird nach, vor oder während mit Genitiv. Rückwärts wird aus Nomen und Genitiv
+  wieder Verb und Subjekt. Sinn und Fälle müssen stimmen."
+blocks:
+  - type: self-test
+    question: "„Nach dem Start des Flugzeugs …“: Wie heißt das im Verbalstil?"
+    options:
+      - text: Nachdem das Flugzeug gestartet war, …
+        correct: true
+        info: Nomen wird Verb, Genitiv wird Subjekt.
+      - text: Nachdem dem Flugzeug gestartet war, …
+        correct: false
+        info: Das Subjekt steht im Nominativ.
+    right: Genau.
+    wrong: Wer startet? Diese Person oder Sache ist das Subjekt.
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text: "**Danach kannst du** in beide Richtungen umformen, ohne dass Fall oder Sinn kippen."
+  - type: section
+    id: regel
+    title: In drei Schritten
+    blocks:
+      - type: table
+        caption: Vom Verbal- in den Nominalstil
+        header:
+          - Schritt
+          - Beispiel
+        rows:
+          - - 1. Aus dem Verb wird ein Nomen.
+            - landen → die Landung
+          - - 2. Das Subjekt steht jetzt im Genitiv.
+            - der Kühlschrank → des Kühlschranks
+          - - 3. Aus dem Zeitwort wird eine Präposition.
+            - nachdem → nach, bevor → vor, während → während
+      - type: example
+        title: Beispiel
+        blocks:
+          - type: text
+            text: |-
+              **Verbal:** Bevor die Jury entschied, befragte sie die Zeugen.
+
+              **Nominal:** Vor der Entscheidung der Jury erfolgte die Befragung der Zeugen durch die Jury.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: auswahl
+        component: Umformen
+        props:
+          art: auswahl
+        examples:
+          accepted:
+            - answer: 0
+              seed: 1
+          rejected:
+            - answer: 1
+              seed: 1
+            - answer: 2
+              seed: 1
+      - type: vue-component
+        id: karten
+        component: Umformen
+        props:
+          art: karten
+        examples:
+          accepted:
+            - answer:
+                - 0
+                - 1
+                - 2
+                - 3
+                - 4
+              seed: 1
+            - answer:
+                - 4
+                - 3
+                - 0
+                - 1
+                - 2
+              seed: 1
+          rejected:
+            - answer:
+                - 1
+                - 0
+                - 2
+                - 3
+                - 4
+              seed: 1
+      - type: matching
+        id: praeposition
+        text: Was wird aus dem Zeitwort?
+        pairs:
+          - left: nachdem
+            right: nach
+          - left: bevor
+            right: vor
+          - left: während (mit Nebensatz)
+            right: während (mit Genitiv)
+        explanation: Aus dem Nebensatz wird eine Wortgruppe mit Präposition.
+      - type: single-choice
+        id: genitiv
+        text: „Der Zug kommt an.“ Wie heißt die Nomengruppe?
+        options:
+          - text: die Ankunft des Zuges
+            correct: true
+            info: Das Subjekt steht im Genitiv.
+          - text: die Ankunft dem Zug
+            correct: false
+            info: Nach dem Nomen steht hier der Genitiv, nicht der Dativ.
+          - text: die Ankunft der Zug
+            correct: false
+            info: „der Zug“ ist Nominativ.
+        explanation: Aus dem Subjekt wird ein Genitivattribut.

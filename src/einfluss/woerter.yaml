@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Wörter, die lenken
+description: Beschönigende Wörter und Schlagwörter erkennen.
+competencies:
+  - manipulation-durch-sprache
+scope: "Die Seite lehrt: Ein beschönigendes Wort (Euphemismus) meint dasselbe wie ein direktes Wort, klingt aber
+  besser, zum Beispiel Preisanpassung für Preiserhöhung, Nullwachstum für kein Wachstum, freisetzen für entlassen.
+  Schlagwörter wie Freiheit, Zukunft oder Chaos klingen ohne Begründung gut oder schlecht."
+blocks:
+  - type: self-test
+    question: "Eine Firma schreibt: „Wir nehmen eine Preisanpassung vor.“ Was wird teurer oder billiger?"
+    options:
+      - text: Vermutlich wird es teurer.
+        correct: true
+        info: „Anpassung“ verschweigt die Richtung.
+      - text: Vermutlich wird es billiger.
+        correct: false
+        info: Dann würde man eher „Preissenkung“ schreiben, das klingt gut.
+    right: "Ja: Das Wort sagt die Richtung nicht."
+    wrong: Warum würde eine Firma eine Senkung nicht so nennen?
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text:
+          "Zwei Wörter können dieselbe Sache meinen und verschieden wirken. **Danach kannst du** beschönigende Wörter
+          und Schlagwörter erkennen und ihre **Wertung** nennen: aufwertend, neutral oder abwertend."
+  - type: section
+    id: regel
+    title: Zwei Mittel
+    blocks:
+      - type: table
+        caption: Dasselbe anders gesagt
+        header:
+          - direkt
+          - beschönigend
+        rows:
+          - - Preiserhöhung
+            - Preisanpassung
+          - - kein Wachstum
+            - Nullwachstum
+          - - entlassen
+            - freisetzen
+      - type: definition
+        term: beschönigendes Wort (Euphemismus)
+        explanation: Ein Wort, das etwas Unangenehmes harmloser klingen lässt.
+      - type: definition
+        term: Schlagwort
+        explanation: Ein Wort, das ohne Begründung gut oder schlecht klingt, etwa „Freiheit“, „Zukunft“ oder „Chaos“.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: netz
+        component: Wortnetz
+        props:
+          modus: verbinden
+          eintraege:
+            - wort: Preiserhöhung
+              satz: Die Preiserhöhung gilt ab Mai.
+              kandidaten:
+                - text: Preisanpassung
+                  verbindung: Synonym
+                  probe: Er meint dieselbe Sache, klingt aber harmloser.
+                - text: Preissenkung
+                  verbindung: Gegenwort
+                  probe: Es dreht den Sinn um.
+                - text: Veränderung
+                  verbindung: Oberbegriff
+                  probe: Eine Preiserhöhung ist eine Veränderung.
+                - text: erhöhen
+                  verbindung: Wortfamilie
+                  probe: Der Stamm „höh“ steckt in beiden.
+            - wort: entlassen
+              satz: Die Firma will 20 Leute entlassen.
+              kandidaten:
+                - text: freisetzen
+                  verbindung: Synonym
+                  probe: Gemeint ist dasselbe, es klingt aber nach Freiheit.
+                - text: einstellen
+                  verbindung: Gegenwort
+                  probe: Es dreht den Sinn um.
+                - text: Entlassung
+                  verbindung: Wortfamilie
+                  probe: Derselbe Wortstamm.
+                - text: Büro
+                  verbindung: keine
+                  probe: Ein Büro ist nur ein Ort.
+        examples:
+          accepted:
+            - answer:
+                verbindungen:
+                  - Synonym
+                  - Gegenwort
+                  - Oberbegriff
+                  - Wortfamilie
+              seed: 1
+          rejected:
+            - answer:
+                verbindungen:
+                  - Gegenwort
+                  - Gegenwort
+                  - Oberbegriff
+                  - Wortfamilie
+              seed: 1
+      - type: vue-component
+        id: wertung
+        component: Wortnetz
+        props:
+          modus: steckbrief
+          eintraege:
+            - wort: Preisanpassung
+              satz: Wir nehmen eine Preisanpassung vor.
+              wertung: aufwertend
+              grund: „Preisanpassung“ und „Preiserhöhung“ meinen dasselbe. „Anpassung“ klingt harmlos.
+            - wort: Preiserhöhung
+              satz: Die Preiserhöhung gilt ab Mai.
+              wertung: neutral
+              grund: „Preiserhöhung“ sagt direkt, was geschieht; „Preisanpassung“ beschönigt es.
+            - wort: Nullwachstum
+              satz: Wir hatten in diesem Jahr Nullwachstum.
+              wertung: aufwertend
+              grund: „Nullwachstum“ klingt noch nach Wachstum. Neutral wäre „kein Wachstum“.
+            - wort: freisetzen
+              satz: Wir setzen Mitarbeitende frei.
+              wertung: aufwertend
+              grund: „freisetzen“ klingt nach Freiheit. Neutral ist „entlassen“.
+            - wort: rausschmeißen
+              satz: Die Chefin hat ihn rausgeschmissen.
+              wertung: abwertend
+              grund: „rausschmeißen“ klingt grob. Neutral ist „entlassen“.
+            - wort: entlassen
+              satz: Er wurde entlassen.
+              wertung: neutral
+              grund: „entlassen“ nennt nur den Vorgang; „freisetzen“ beschönigt ihn.
+        examples:
+          accepted:
+            - answer:
+                wertung: aufwertend
+              seed: 1
+          rejected:
+            - answer:
+                wertung: neutral
+              seed: 1
+      - type: single-choice
+        id: schlagwort
+        text: „Für eine freie Zukunft!“ Was macht den Satz zum Schlagwortsatz?
+        options:
+          - text: „frei“ und „Zukunft“ klingen gut, ohne dass etwas begründet wird.
+            correct: true
+            info: Niemand erfährt, was genau gemeint ist.
+          - text: Er enthält eine Zahl.
+            correct: false
+            info: Der Satz hat keine Zahl.
+          - text: Er ist eine Frage.
+            correct: false
+            info: Er ist ein Ausruf.
+        explanation: "Frag nach: Was genau soll frei sein, und warum?"
+      - type: matching
+        id: klartext
+        text: Sag es direkt.
+        pairs:
+          - left: Preisanpassung
+            right: Preiserhöhung
+          - left: Nullwachstum
+            right: kein Wachstum
+          - left: freisetzen
+            right: entlassen
+        explanation: Die direkte Form sagt, was geschieht.

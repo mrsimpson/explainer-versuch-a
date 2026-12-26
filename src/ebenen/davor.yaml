@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Kurz wiederholt: das Kommunikationsmodell."
+recap: deutsch/kommunikationsmodell
+scope: "Wiederholung vor dem Kapitel Sach- und Beziehungsebene: Im Kommunikationsmodell schickt ein Sender eine
+  Nachricht an einen Empfänger. Missverständnisse entstehen, wenn der Empfänger etwas anderes versteht, als gemeint
+  war."
+blocks:
+  - type: text
+    text: |-
+      Kannst du das schon?
+
+      - **Kommunikationsmodell:** Ich kann mit einem einfachen Kommunikationsmodell (Sender, Nachricht, Empfänger) erklären, wie Missverständnisse entstehen.
+  - type: self-test
+    question: "Jemand ruft: „Die Tür!“ Du bringst eine Tür mit. Was ist passiert?"
+    options:
+      - text: "Ein Missverständnis: Du hast die Nachricht anders verstanden als gemeint."
+        correct: true
+        info: "Gemeint war vermutlich: Mach die Tür zu."
+      - text: Der Sender hat nichts gesagt.
+        correct: false
+        info: Er hat eine Nachricht geschickt.
+    right: Ja.
+    wrong: Wer ist Sender, wer Empfänger, und was war gemeint?

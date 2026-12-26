@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Diskriminierende Sprache
+summary: Wie Sprache Gruppen abwertet und wie es fair geht.
+pages:
+  - muster
+  - fair

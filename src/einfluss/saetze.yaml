@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Sätze, die lenken
+description: Suggestive Fragen und Verallgemeinerungen erkennen und sachlich umschreiben.
+competencies:
+  - manipulation-durch-sprache
+scope: "Die Seite lehrt Mittel der Beeinflussung in Sätzen: suggestive Frage (gibt die Antwort vor), rhetorische
+  Frage (erwartet keine Antwort), Verallgemeinerung (alle, nie, jeder weiß). Zusammen mit beschönigenden Wörtern
+  und Schlagwörtern verschieben sie eine Äußerung von informieren zu beeinflussen. Gewicht in der App: Wort, Schlagwort,
+  Verallgemeinerung je eine Stufe, Fragen zwei Stufen."
+blocks:
+  - type: self-test
+    question: „Wollen Sie wirklich, dass Ihre Goldfische weiter ohne Sonnenbrille leben?“ Was stimmt?
+    options:
+      - text: Die Frage gibt die Antwort schon vor.
+        correct: true
+        info: Wer würde da Ja sagen?
+      - text: Die Frage ist offen, jede Antwort ist gleich wahrscheinlich.
+        correct: false
+        info: Sie drängt zu einem Nein.
+    right: Genau.
+    wrong: Welche Antwort traut man sich zu geben?
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text: "**Danach kannst du** Mittel der Beeinflussung in Sätzen markieren und eine Äußerung in eine informierende
+          umschreiben."
+  - type: section
+    id: regel
+    title: Fragen, die entlarven
+    blocks:
+      - type: table
+        caption: Mittel und Prüffrage
+        header:
+          - Mittel
+          - Prüffrage
+        rows:
+          - - "suggestive Frage: „Sie wollen doch auch nicht …?“"
+            - Darf ich auch anders antworten?
+          - - "rhetorische Frage: „Wer will schon …?“"
+            - Wird ein Grund genannt?
+          - - "Verallgemeinerung: „alle“, „nie“, „jeder weiß“"
+            - Stimmt das für jeden?
+          - - Schlagwort, beschönigendes Wort
+            - Wird ein Grund genannt, oder klingt es nur gut?
+      - type: note
+        title: Die Stufen im Regler
+        blocks:
+          - type: text
+            text:
+              Ohne Mittel steht ein Satz bei **informiert**. Ein beschönigendes Wort, ein Schlagwort oder eine Verallgemeinerung
+              schiebt ihn um **eine** Stufe, eine suggestive oder rhetorische Frage um **zwei**. Mehr als Stufe 5 geht
+              nicht.
+  - type: section
+    id: lang
+    title: Ein Elternbrief
+    blocks:
+      - type: quote
+        text:
+          "Liebe Eltern, unsere Schule braucht eine neue Mensa. Jeder weiß, dass Kinder mit leerem Magen nicht lernen.
+          Sie wollen doch auch nicht, dass Ihr Kind hungert? Darum: Ja zur Zukunft!"
+        origin:
+          author: eigener Beispieltext
+        source: für diese App geschrieben
+        licence: CC0-1.0
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: regler
+        component: Regler
+        props:
+          modus: einordnen
+          links: informieren
+          rechts: beeinflussen
+          stufen:
+            - informiert
+            - eher informierend
+            - gemischt
+            - eher beeinflussend
+            - beeinflusst stark
+          bauplan: einfluss
+          aussagen:
+            - neutral: Ab Mai kostet der Eintritt ins Freibad 5 statt 4 Euro.
+              beschoenigt: Ab Mai wird der Eintritt ins Freibad auf 5 Euro angepasst.
+              schlagwort: Das ist ein Schritt in eine sichere Zukunft.
+              verallgemeinerung: Jeder weiß, dass alles teurer werden muss.
+              suggestiv: Sie wollen doch auch nicht, dass das Freibad verfällt?
+              rhetorisch: Wer will schon in einem kaputten Becken schwimmen?
+            - neutral: Die Schule beginnt ab September eine halbe Stunde später.
+              beschoenigt: Ab September wird der Schulbeginn sanft nach hinten verschoben.
+              schlagwort: Endlich mehr Freiheit für alle!
+              verallgemeinerung: Alle Jugendlichen sind morgens müde.
+              suggestiv: Sie finden doch auch, dass Kinder ausschlafen sollten?
+              rhetorisch: Wer lernt schon gern im Halbschlaf?
+            - neutral: Die Firma entlässt im Sommer 20 Personen.
+              beschoenigt: Die Firma setzt im Sommer 20 Personen frei.
+              schlagwort: So bleibt der Standort stark.
+              verallgemeinerung: In solchen Zeiten muss jede Firma sparen.
+              suggestiv: Sie wollen doch nicht, dass die ganze Firma schließt?
+              rhetorisch: Was nützen Stellen, die niemand bezahlen kann?
+            - neutral: Die Bahnlinie 3 fährt in den Ferien nur jede Stunde.
+              beschoenigt: In den Ferien wird die Bahnlinie 3 auf Stundentakt optimiert.
+              schlagwort: Ein Gewinn für die Umwelt.
+              verallgemeinerung: In den Ferien fährt ja niemand Bahn.
+              suggestiv: Sie möchten doch sicher keine leeren Züge bezahlen?
+              rhetorisch: Wer braucht schon leere Züge?
+        examples:
+          accepted:
+            - answer: 1
+              seed: 1
+          rejected:
+            - answer: 5
+              seed: 1
+      - type: multiple-choice
+        id: brief
+        text: Welche Mittel findest du im Elternbrief?
+        options:
+          - text: "Verallgemeinerung: „Jeder weiß“"
+            correct: true
+            info: Es wird behauptet, alle wüssten das.
+          - text: "suggestive Frage: „Sie wollen doch auch nicht …?“"
+            correct: true
+            info: Sie gibt das Nein vor.
+          - text: "Schlagwort: „Zukunft“"
+            correct: true
+            info: Klingt gut, ohne Begründung.
+          - text: beschönigendes Wort für „Schulden“
+            correct: false
+            info: Von Schulden ist im Brief keine Rede.
+        explanation: Der Brief nennt kaum Gründe, die man prüfen kann.
+      - type: single-choice
+        id: figur
+        text: „Wer will schon hungrige Kinder?“ Welche rhetorische Figur dient hier der Beeinflussung?
+        options:
+          - text: rhetorische Frage
+            correct: true
+            info: Sie erwartet keine Antwort, sie setzt sie voraus.
+          - text: Alliteration
+            correct: false
+            info: Dafür fehlt der gleiche Anlaut.
+          - text: Antithese
+            correct: false
+            info: Es steht kein Gegensatzpaar darin.
+        explanation: Rhetorische Fragen, Klimax und Antithese können Meinungen lenken.
+      - type: open-task
+        id: umschreiben
+        task: "Schreibe so um, dass der Satz nur informiert: „Sie wollen doch auch nicht, dass unser Verein untergeht?
+          Jeder weiß, dass nur eine Beitragsanpassung uns eine Zukunft sichert!“"
+        points:
+          - text: Du sagst direkt „Beitragserhöhung“.
+            source: /einfluss/woerter/#regel
+          - text: Du lässt die suggestive Frage und „jeder weiß“ weg.
+            source: /einfluss/saetze/#regel
+          - text: Du nennst, wenn möglich, einen prüfbaren Grund statt eines Schlagworts.
+            source: /einfluss/saetze/#regel
+          - text: Du schreibst in ein bis zwei Sätzen.
+            kind: form
+        solution: "Der Verein plant, den Beitrag zu erhöhen. Der Grund: Die Miete für die Halle ist gestiegen. (Den
+          Grund musst du kennen oder weglassen.)"

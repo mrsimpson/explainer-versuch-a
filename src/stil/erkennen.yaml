@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Verbalstil und Nominalstil
+description: Erkennen, ob Verben oder Nomen die Handlung tragen.
+competencies:
+  - nominalstil-und-verbalstil
+scope: "Die Seite lehrt: Im Verbalstil tragen Verben die Handlung, oft in Nebensätzen (nachdem es gelandet war).
+  Im Nominalstil tragen Nomen die Handlung (nach der Landung). Nominalstil ist kurz und genau, wird aber schwer
+  lesbar, wenn viele Nomen aneinanderhängen. Oft liegt ein Satz dazwischen."
+blocks:
+  - type: self-test
+    question: Welcher Satz liest sich leichter?
+    options:
+      - text: „Nachdem der Kühlschrank gelandet war, begrüßten ihn die Möwen.“
+        correct: true
+        info: Die Verben zeigen direkt, wer was tut.
+      - text: „Nach der Landung des Kühlschranks erfolgte die Begrüßung durch die Möwen.“
+        correct: false
+        info: Hier steckt das Geschehen in Nomen, das braucht mehr Kraft beim Lesen.
+    right: So geht es vielen.
+    wrong: Such in beiden Sätzen die Wörter, die sagen, was geschieht.
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text:
+          Zwei Sätze können dasselbe sagen und doch verschieden gebaut sein. **Danach kannst du** beide Stile unterscheiden
+          und sagen, wann der Nominalstil nützt und wann er schadet.
+  - type: section
+    id: regel
+    title: Wer trägt die Handlung?
+    blocks:
+      - type: table
+        caption: Dieselbe Handlung, zweimal
+        header:
+          - Verbalstil
+          - Nominalstil
+        rows:
+          - - nachdem er **gelandet** war
+            - nach der **Landung**
+          - - "**begrüßten** ihn die Möwen"
+            - erfolgte die **Begrüßung**
+      - type: note
+        title: Merke
+        blocks:
+          - type: text
+            text: "**Nützlich** ist der Nominalstil, wenn es kurz und genau sein soll, etwa in einer Überschrift oder
+              einem Protokoll. **Schädlich** ist er, wenn viele Nomen aneinanderhängen: Man sieht nicht mehr, wer etwas
+              tut."
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: regler
+        component: Regler
+        props:
+          modus: einordnen
+          links: Verbalstil
+          rechts: Nominalstil
+          stufen:
+            - ganz verbal
+            - eher verbal
+            - gemischt
+            - eher nominal
+            - ganz nominal
+          bauplan: stil
+        examples:
+          accepted:
+            - answer: 5
+              seed: 1
+          rejected:
+            - answer: 1
+              seed: 1
+      - type: matching
+        id: nomen
+        text: Welches Nomen gehört zum Verb?
+        pairs:
+          - left: landen
+            right: die Landung
+          - left: ankommen
+            right: die Ankunft
+          - left: entscheiden
+            right: die Entscheidung
+          - left: beginnen
+            right: der Beginn
+        explanation: Nicht jedes Nomen endet auf „-ung“. Achte auf den Artikel.
+      - type: single-choice
+        id: wo
+        text: In welchem Satz trägt ein Nomen die Handlung?
+        options:
+          - text: Vor der Abfahrt kontrollieren wir die Räder.
+            correct: true
+            info: „Abfahrt“ steht für „abfahren“.
+          - text: Bevor wir abfahren, kontrollieren wir die Räder.
+            correct: false
+            info: Hier trägt das Verb „abfahren“ die Handlung.
+          - text: Wir kontrollieren die Räder und fahren ab.
+            correct: false
+            info: Zwei Verben tragen die Handlungen.
+        explanation: Nominalstil erkennst du am Nomen, das eine Handlung nennt.
+      - type: single-choice
+        id: schadet
+        text: Wann schadet der Nominalstil?
+        options:
+          - text: Wenn viele Nomen aneinanderhängen und unklar bleibt, wer etwas tut.
+            correct: true
+            info: Dann wird der Satz schwer zu lesen.
+          - text: Immer, weil Nomen falsch sind.
+            correct: false
+            info: Nominalstil ist nicht falsch.
+          - text: Nur in gesprochener Sprache, weil man dort keine Nomen nutzt.
+            correct: false
+            info: Auch gesprochene Sätze haben Nomen.
+        explanation: Entscheidend ist, ob die Lesenden noch leicht verstehen, wer was tut.

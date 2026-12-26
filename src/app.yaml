@@ -9,6 +9,11 @@ languages:
   - de
 chapters:
   - wandel
+  - dialekt
+  - stil
+  - ebenen
+  - einfluss
+  - abwertung
 scope:
   text: "Die App gehört zum Fach Deutsch in Klasse 9 und 10: Gründe für Sprachwandel, Merkmale von Dialekt im Vergleich
     zur Standardsprache, Nominal- und Verbalstil, Fachsprache, Sach- und Beziehungsebene, sprachliche Mittel der

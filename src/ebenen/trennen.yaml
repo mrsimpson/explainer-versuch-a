@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Zwei Ebenen in einem Satz
+description: Sachebene und Beziehungsebene trennen und Signale finden.
+competencies:
+  - sach-und-beziehungsebene
+scope:
+  "Die Seite lehrt: Jede Äußerung hat eine Sachebene (was gesagt wird) und eine Beziehungsebene (wie die Sprechenden
+  zueinander stehen). Signale der Beziehungsebene sind Ton, Wörter wie schon wieder oder immer, Anrede und Körpersprache.
+  Beispiel: Du hast schon wieder das Licht angelassen."
+blocks:
+  - type: self-test
+    question: „Du hast schon wieder das Licht angelassen.“ Geht es nur um das Licht?
+    options:
+      - text: Nein, da schwingt auch Ärger über die Person mit.
+        correct: true
+        info: „schon wieder“ sagt etwas über das Verhältnis.
+      - text: Ja, nur um das Licht.
+        correct: false
+        info: Dann hätte „Das Licht brennt.“ genügt.
+    right: "Genau: Zwei Ebenen."
+    wrong: Vergleiche den Satz mit „Das Licht brennt.“
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text:
+          "**Danach kannst du** zu einer Äußerung sagen, was auf der **Sachebene** und was auf der **Beziehungsebene**
+          passiert."
+  - type: section
+    id: regel
+    title: Sache und Beziehung
+    blocks:
+      - type: table
+        caption: Signale der Beziehungsebene
+        header:
+          - Signal
+          - Beispiel
+        rows:
+          - - Ton
+            - scharf, ruhig, freundlich
+          - - Wörter
+            - „schon wieder“, „immer“, „nie“
+          - - Anrede
+            - „Herr Kaya“ oder „Du da“
+          - - Körpersprache
+            - verschränkte Arme, ein Lächeln
+      - type: definition
+        term: Sachebene
+        explanation: "Das, was über eine Sache gesagt wird: Tatsachen und Informationen."
+      - type: definition
+        term: Beziehungsebene
+        explanation: Das, was die Äußerung darüber sagt, wie die Sprechenden zueinander stehen und was sie voneinander
+          halten.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: zwei
+        component: ZweiEbenen
+        props:
+          faelle:
+            - situation: Abends in der Küche, zum dritten Mal in dieser Woche.
+              aeusserung: Du hast schon wieder das Licht angelassen.
+              sache:
+                - text: Das Licht brennt noch.
+                  richtig: true
+                - text: Du verschwendest absichtlich Strom.
+                - text: Ich möchte, dass du gehst.
+              beziehung:
+                - text: Ich ärgere mich über dich und halte dich für nachlässig.
+                  richtig: true
+                - text: Ich finde, du bist mir gleichgültig geworden, und lobe dich.
+                - text: Ich bitte dich um Hilfe beim Kochen.
+              signal: „schon wieder“ zeigt, dass sich etwas wiederholt und ärgert.
+            - situation: Zwei Freunde warten am Bahnhof. Die eine sieht auf die Uhr.
+              aeusserung: Es ist zehn nach vier.
+              sache:
+                - text: Es ist 16:10 Uhr.
+                  richtig: true
+                - text: Der Zug ist abgefahren.
+                - text: Die Uhr geht falsch.
+              beziehung:
+                - text: Du bist spät, und das nervt mich.
+                  richtig: true
+                - text: Ich freue mich, dass du so früh bist.
+                - text: Ich kenne dich nicht.
+              signal: Der Blick auf die Uhr, während man wartet, macht aus der Zeit einen Vorwurf.
+            - situation: Ein Trainer spricht nach dem Spiel, ruhig und mit einem Lächeln.
+              aeusserung: Du hast heute nur zwei Pässe verfehlt.
+              sache:
+                - text: Zwei Pässe kamen nicht an.
+                  richtig: true
+                - text: Das Spiel ist verloren.
+                - text: Du hast nie gut gepasst.
+              beziehung:
+                - text: Ich sehe, dass du dich verbessert hast, und freue mich.
+                  richtig: true
+                - text: Ich will dich aus der Mannschaft werfen.
+                - text: Du bist mir egal.
+              signal: Das Lächeln und das Wort „nur“ machen daraus ein Lob.
+            - situation: Eine Mutter steht mit verschränkten Armen in der Tür.
+              aeusserung: Deine Schuhe stehen im Flur.
+              sache:
+                - text: Die Schuhe sind im Flur.
+                  richtig: true
+                - text: Die Schuhe sind kaputt.
+                - text: Du sollst neue Schuhe kaufen.
+              beziehung:
+                - text: Ich erwarte, dass du sie wegräumst, und bin ungeduldig.
+                  richtig: true
+                - text: Ich bewundere deine Ordnung.
+                - text: Ich möchte dir neue Schuhe schenken.
+              signal: Die verschränkten Arme zeigen Ablehnung.
+            - situation: Ein Mitschüler sagt es leise und freundlich.
+              aeusserung: Frau Aydin hat gesagt, wir schreiben morgen eine Arbeit.
+              sache:
+                - text: Morgen wird eine Arbeit geschrieben.
+                  richtig: true
+                - text: Der Lehrer ist krank.
+                - text: Die Arbeit fällt aus.
+              beziehung:
+                - text: Ich denke an dich und warne dich vor.
+                  richtig: true
+                - text: Ich halte dich für dumm.
+                - text: Ich will dir drohen.
+              signal: Der freundliche Ton zeigt Fürsorge.
+        examples:
+          accepted:
+            - answer:
+                sache: 0
+                beziehung: 0
+              seed: 1
+          rejected:
+            - answer:
+                sache: 1
+                beziehung: 0
+              seed: 1
+      - type: multiple-choice
+        id: signale
+        text: Welche Wörter verraten hier etwas über die Beziehung? „Du kommst ja mal wieder viel zu spät, wie immer.“
+        options:
+          - text: „mal wieder“
+            correct: true
+            info: Es wirft Wiederholung vor.
+          - text: „wie immer“
+            correct: true
+            info: Es macht aus einem Mal eine Gewohnheit.
+          - text: „kommst“
+            correct: false
+            info: Das Verb nennt nur, was geschieht.
+          - text: „du“
+            correct: false
+            info: Die Anrede allein ist noch kein Vorwurf.
+        explanation: Wörter wie „mal wieder“ und „immer“ treffen die Person, nicht die Sache.
+      - type: single-choice
+        id: arme
+        text: „Schön, dass du da bist.“ Die Person verdreht dabei die Augen. Welche Ebene widerspricht den Wörtern?
+        options:
+          - text: Die Beziehungsebene
+            correct: true
+            info: Die Körpersprache zeigt Ablehnung.
+          - text: Die Sachebene
+            correct: false
+            info: Die Wörter über die Sache bleiben gleich.
+          - text: Keine, alles passt.
+            correct: false
+            info: Wörter und Augen sagen Verschiedenes.
+        explanation: Körpersprache kann den Wörtern widersprechen.
+      - type: true-false
+        id: immer
+        text: Eine Äußerung zwischen zwei Menschen hat immer auch eine Beziehungsebene.
+        answer: true
+        explanation: Auch ein sachlicher Ton sagt etwas über das Verhältnis, nämlich dass man sachlich miteinander umgeht.

@@ -37,9 +37,9 @@ export interface Props {
   links: string;
   rechts: string;
   stufen: string[];
-  aufgaben?: Aufgabe[];
-  bauplan?: "stil" | "einfluss";
-  aussagen?: Aussage[];
+  aufgaben?: Aufgabe[] | undefined;
+  bauplan?: "stil" | "einfluss" | undefined;
+  aussagen?: Aussage[] | undefined;
 }
 
 export interface Task {

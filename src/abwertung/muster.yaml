@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Muster der Abwertung
+description: Verallgemeinerung, Klischee, abwertende Bezeichnung und Witz auf Kosten einer Gruppe erkennen.
+competencies:
+  - diskriminierende-sprache
+scope: "Die Seite lehrt vier Muster: Verallgemeinerung über eine ganze Gruppe, Klischee (festes Bild von einer Gruppe,
+  das auf Einzelne nicht passen muss), abwertende Bezeichnung und Witz auf Kosten einer Gruppe. Prüffrage: Gilt
+  das wirklich für jeden einzelnen Menschen der Gruppe? Alle Beispiele nutzen erfundene Gruppen."
+blocks:
+  - type: text
+    text: Die Mittel aus dem Kapitel davor, besonders [Verallgemeinerung und Schlagwort](/einfluss/saetze/), wirken
+      auch hier. Alle Gruppen auf dieser Seite sind erfunden.
+  - type: self-test
+    question: „Die aus der 9c sind alle faul.“ Gilt das sicher für jede Person der 9c?
+    options:
+      - text: Nein, niemand kann das über alle wissen.
+        correct: true
+        info: Es ist eine Verallgemeinerung.
+      - text: Ja, wenn man ein paar kennt.
+        correct: false
+        info: Ein paar sind nicht alle.
+    right: Genau.
+    wrong: Wie viele Menschen müsste man dafür kennen?
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text:
+          "**Diskriminierend** ist Sprache, die Menschen wegen einer Gruppe schlechter stellt oder abwertet. **Danach
+          kannst du** vier Muster erkennen."
+  - type: section
+    id: muster
+    title: Vier Muster
+    blocks:
+      - type: table
+        caption: Muster mit Prüffrage
+        header:
+          - Muster
+          - Beispiel (erfunden)
+        rows:
+          - - "**Verallgemeinerung:** über alle"
+            - „Die aus der 9c sind alle faul.“
+          - - "**Klischee:** ein festes Bild"
+            - "„Zorkianer sind eben geizig.“ Das ist ein Klischee: Es sagt nichts über eine einzelne Person."
+          - - "**abwertende Bezeichnung**"
+            - „Krawallbrüder“ für die Fans des FC Wolkenkuckucksheim
+          - - "**Witz auf Kosten einer Gruppe**"
+            - „Wie viele Zorkianer braucht man, um eine Lampe zu wechseln? Keiner, die sind zu geizig für Strom.“
+      - type: note
+        title: Prüffrage
+        blocks:
+          - type: text
+            text: Gilt das wirklich für **jeden einzelnen Menschen** dieser Gruppe? Ein Lob über eine ganze Gruppe („Die
+              aus der 9c sind alle Genies“) ist ebenfalls ein Klischee.
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: matching
+        id: zuordnen
+        text: Welches Muster steckt darin? Jede Aussage über die Gruppen ist erfunden.
+        pairs:
+          - left: „Alle Fans des FC Wolkenkuckucksheim sind laut.“
+            right: Verallgemeinerung
+          - left: "„Typisch Zorkianer: können nicht pünktlich sein.“ (ein Klischee)"
+            right: Klischee
+          - left: „Das Zork-Gesindel ist wieder da.“
+            right: abwertende Bezeichnung
+          - left: „Kommt ein Zorkianer nie zu spät? Nur, wenn er schon gestern losging.“
+            right: Witz auf Kosten einer Gruppe
+        explanation: Achte darauf, ob über alle geredet wird, ob ein festes Bild genutzt wird, ob ein Name abwertet
+          oder ob gelacht wird.
+      - type: true-false
+        id: lob
+        text: „Zorkianer sind alle super Musiker“ ist kein Klischee, weil es ein Lob ist.
+        answer: false
+        explanation: Auch ein Lob über eine ganze Gruppe ist ein festes Bild. Es passt nicht auf jede einzelne Person.
+      - type: single-choice
+        id: einzel
+        text: Welcher Satz spricht über einen Menschen und eine Sache, nicht über eine Gruppe?
+        options:
+          - text: „Ali hat gestern sein Heft vergessen.“
+            correct: true
+            info: Eine Person, ein Vorfall.
+          - text: „Jungs vergessen immer ihr Heft.“
+            correct: false
+            info: Das ist eine Verallgemeinerung über eine Gruppe, ein Klischee.
+          - text: „Die aus der letzten Reihe sind vergesslich.“
+            correct: false
+            info: Auch das verallgemeinert.
+        explanation: Genaue Aussagen nennen wer, was und wann.
+      - type: vue-component
+        id: netz
+        component: Wortnetz
+        props:
+          modus: steckbrief
+          eintraege:
+            - wort: Anhänger
+              satz: Die Anhänger des FC Wolkenkuckucksheim sind angereist.
+              wertung: neutral
+              grund: Es nennt nur, wer jemand ist. „Krawallbrüder“ wäre abwertend.
+            - wort: Krawallbrüder
+              satz: Die Krawallbrüder sind wieder da.
+              wertung: abwertend
+              grund: Es unterstellt allen, dass sie Streit suchen. Neutral ist „Anhänger“.
+            - wort: treue Seelen
+              satz: Die treuen Seelen kommen bei jedem Wetter.
+              wertung: aufwertend
+              grund: Es lobt. Neutral ist „Anhänger“.
+            - wort: Zork-Gesindel
+              satz: Das Zork-Gesindel ist wieder da.
+              wertung: abwertend
+              grund: „Gesindel“ spricht Menschen den Anstand ab. Neutral ist „Leute vom Planeten Zork“.
+        examples:
+          accepted:
+            - answer:
+                wertung: neutral
+              seed: 1
+          rejected:
+            - answer:
+                wertung: abwertend
+              seed: 1

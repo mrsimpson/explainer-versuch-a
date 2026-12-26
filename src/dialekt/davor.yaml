@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Kurz wiederholt: Alltagssprache, Standardsprache, Bildungssprache."
+recap: deutsch/standard-und-bildungssprache
+scope: "Wiederholung vor dem Kapitel Dialekt: Alltagssprache spricht man unter Vertrauten, Standardsprache ist die
+  überall verständliche, geregelte Form, Bildungssprache ist genauer und oft fachlicher."
+blocks:
+  - type: text
+    text: |-
+      Kannst du das schon?
+
+      - **Standard- und Bildungssprache:** Ich kann Alltagssprache, Standardsprache und Bildungssprache unterscheiden.
+  - type: self-test
+    question: „Kannste mir mal helfen?“ Was ist das?
+    options:
+      - text: Alltagssprache
+        correct: true
+        info: Verkürzt und vertraut.
+      - text: Bildungssprache
+        correct: false
+        info: Bildungssprache wäre genauer und förmlicher.
+    right: Ja.
+    wrong: Stell dir vor, wem man so etwas sagt.
+  - type: self-test
+    question: Welche Form passt in eine Bewerbung?
+    options:
+      - text: „Könnten Sie mir bitte Auskunft geben?“
+        correct: true
+        info: Standardsprache, höflich und vollständig.
+      - text: „Sag mal, wie läuft das?“
+        correct: false
+        info: Das ist vertraute Alltagssprache.
+    right: "Ja: Standardsprache."
+    wrong: Wer liest eine Bewerbung?

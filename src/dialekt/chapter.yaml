@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Dialekt
+summary: Wie sich Sprache von Region zu Region unterscheidet.
+pages:
+  - davor
+  - merkmale
+  - regler

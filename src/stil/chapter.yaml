@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Stil und Fachsprache
+summary: Nominalstil, Verbalstil und die Sprache der Fächer.
+pages:
+  - davor
+  - erkennen
+  - umformen
+  - fachsprache

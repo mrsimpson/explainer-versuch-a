@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Sach- und Beziehungsebene
+summary: Warum ein Satz über die Sache auch etwas über zwei Menschen sagt.
+pages:
+  - davor
+  - trennen
+  - streit

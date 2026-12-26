@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Woran du einen Dialekt erkennst
+description: Dialektmerkmale bei Wörtern, Lauten und Grammatik.
+competencies:
+  - dialekt
+scope: "Die Seite lehrt drei Arten von Merkmalen eines Dialekts oder einer regionalen Sprechweise im Vergleich zur
+  Standardsprache. Wörter: Brötchen heißt in Bayern Semmel, in Berlin Schrippe, im Südwesten Weck oder Weckle, in
+  Hamburg Rundstück. Laute: niederdeutsch Water, Appel, maken für Wasser, Apfel, machen. Grammatik: im Süden oft
+  Artikel vor Vornamen (der Paul)."
+blocks:
+  - type: self-test
+    question: Du bist in Hamburg und willst ein Brötchen. Welches Wort hörst du dort beim Bäcker?
+    options:
+      - text: Rundstück
+        correct: true
+        info: So heißt es in Hamburg.
+      - text: Weckle
+        correct: false
+        info: Weckle sagt man im Südwesten.
+      - text: Schrippe
+        correct: false
+        info: Schrippe ist vor allem Berlinisch.
+    right: Richtig.
+    wrong: Unten findest du die Karte der Wörter als Tabelle.
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text:
+          "Ein **Dialekt** ist die Sprache einer Gegend. **Danach kannst du** Merkmale bei Wörtern, Lauten und Grammatik
+          beschreiben und mit der **Standardsprache** vergleichen. Kein Dialekt ist falsches Deutsch: Jeder hat eigene
+          Regeln."
+  - type: section
+    id: woerter
+    title: Wörter
+    blocks:
+      - type: table
+        caption: Wie heißt das Brötchen?
+        header:
+          - Gegend
+          - Wort
+        rows:
+          - - Bayern
+            - Semmel
+          - - Berlin
+            - Schrippe
+          - - Südwesten
+            - Weck, Weckle
+          - - Hamburg
+            - Rundstück
+  - type: section
+    id: laute
+    title: Laute
+    blocks:
+      - type: text
+        text: "Im **Niederdeutschen**, im Norden, klingen manche Wörter anders als im Hochdeutschen: Dort stehen **t,
+          p, k**, wo das Hochdeutsche **ss, pf, ch** hat."
+      - type: table
+        caption: Niederdeutsch und Standardsprache
+        header:
+          - Niederdeutsch
+          - Standardsprache
+        rows:
+          - - Water
+            - Wasser
+          - - Appel
+            - Apfel
+          - - maken
+            - machen
+  - type: section
+    id: grammatik
+    title: Grammatik
+    blocks:
+      - type: text
+        text: "Im Süden hört man oft einen **Artikel vor Vornamen**: „**Der** Paul kommt gleich.“ In der Standardsprache
+          heißt es: „Paul kommt gleich.“"
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: matching
+        id: region
+        text: Wo sagt man welches Wort für Brötchen?
+        pairs:
+          - left: Semmel
+            right: Bayern
+          - left: Schrippe
+            right: Berlin
+          - left: Weckle
+            right: Südwesten
+          - left: Rundstück
+            right: Hamburg
+        explanation: Wortschatz ist das Merkmal, das man am schnellsten hört.
+      - type: matching
+        id: lautpaare
+        text: Ordne die niederdeutsche Form der Standardform zu.
+        pairs:
+          - left: Water
+            right: Wasser
+          - left: Appel
+            right: Apfel
+          - left: maken
+            right: machen
+        explanation: t, p, k im Niederdeutschen stehen oft für ss, pf, ch.
+      - type: single-choice
+        id: art
+        text: „Der Paul kommt gleich.“ Welche Art von Merkmal ist der Artikel vor „Paul“?
+        options:
+          - text: Grammatik
+            correct: true
+            info: Es geht um die Verwendung des Artikels.
+          - text: Wortschatz
+            correct: false
+            info: Es ist kein anderes Wort für eine Sache.
+          - text: Laut
+            correct: false
+            info: Kein Laut klingt anders.
+        explanation: Ein Artikel vor Namen ist eine Regel des Satzbaus.
+      - type: multiple-choice
+        id: laut-wahl
+        text: In welchen Paaren unterscheiden sich die Laute?
+        options:
+          - text: maken – machen
+            correct: true
+            info: k statt ch.
+          - text: Schrippe – Brötchen
+            correct: false
+            info: Das sind zwei verschiedene Wörter.
+          - text: Appel – Apfel
+            correct: true
+            info: pp statt pf.
+          - text: der Paul – Paul
+            correct: false
+            info: Das ist ein Unterschied der Grammatik.
+        explanation: "Lautunterschiede: Das Wort ist dasselbe, es klingt nur anders."

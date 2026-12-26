@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Das brauchst du hier
+description: "Kurz wiederholt: Nominalisierungen großschreiben."
+recap: deutsch/nominalisierung-grossschreiben
+scope: "Wiederholung vor dem Kapitel Stil: Verben und Adjektive, die als Nomen gebraucht werden, schreibt man groß,
+  oft erkennbar an Artikel oder Präposition davor (das Lesen, beim Lesen)."
+blocks:
+  - type: text
+    text: |-
+      Kannst du das schon?
+
+      - **Großschreibung von Nominalisierungen:** Ich kann Verben und Adjektive, die als Nomen gebraucht werden, erkennen und großschreiben.
+
+      Standard- und Bildungssprache hast du im Kapitel Dialekt [wiederholt](/dialekt/davor/).
+  - type: self-test
+    question: „Beim (schwimmen) friert sie.“ Wie schreibt man das Wort in Klammern?
+    options:
+      - text: Schwimmen
+        correct: true
+        info: „beim“ enthält den Artikel „dem“.
+      - text: schwimmen
+        correct: false
+        info: Nach „beim“ steht hier ein Nomen.
+    right: Richtig.
+    wrong: Steckt in „beim“ ein Artikel?

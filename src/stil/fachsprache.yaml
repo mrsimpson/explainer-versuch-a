@@ -1,0 +1,247 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Die Sprache der Fächer
+description: Merkmale einer Fachsprache in Wortschatz und Satzbau.
+competencies:
+  - fachsprache
+scope:
+  "Die Seite lehrt Merkmale von Fachsprache: Fachwörter und Fremdwörter, die genau festgelegt sind, lange Zusammensetzungen,
+  Passiv, Sätze ohne handelnde Person und Nominalstil. Ein Fachwort ist genauer als das Alltagswort, zum Beispiel
+  Masse (in Kilogramm) gegenüber Gewicht im Alltag. Fachsprache und Nominalstil treten oft zusammen auf."
+blocks:
+  - type: self-test
+    question: Im Alltag sagt man „Ich wiege 60 Kilo“. In der Physik heißt das, was in Kilogramm gemessen wird, anders.
+      Wie?
+    options:
+      - text: Masse
+        correct: true
+        info: Die Gewichtskraft misst man dagegen in Newton.
+      - text: Gewichtskraft
+        correct: false
+        info: Die Gewichtskraft wird in Newton angegeben.
+    right: Richtig.
+    wrong: Welche Größe hat die Einheit Kilogramm?
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text: Jedes Fach hat Wörter, die **genau festgelegt** sind. **Danach kannst du** Merkmale einer Fachsprache
+          an Wortschatz und Satzbau zeigen.
+  - type: section
+    id: merkmale
+    title: Woran du Fachsprache erkennst
+    blocks:
+      - type: table
+        caption: Merkmale mit Beispielen
+        header:
+          - Merkmal
+          - Beispiel
+        rows:
+          - - Fachwort, oft Fremdwort
+            - Myokardinfarkt statt Herzinfarkt
+          - - lange Zusammensetzung
+            - Siedetemperaturbestimmung
+          - - Passiv und Sätze ohne Person
+            - Die Lösung wird erhitzt.
+          - - Nominalstil
+            - das Ablesen des Thermometers
+  - type: section
+    id: absatz
+    title: Ein Absatz wie im Schulbuch
+    blocks:
+      - type: quote
+        text: Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach
+          Beginn der Blasenbildung erfolgt das Ablesen des Thermometers.
+        origin:
+          author: eigener Beispieltext
+        source: für diese App geschrieben
+        licence: CC0-1.0
+      - type: text
+        text: "Fachsprache und Nominalstil gehen oft zusammen nach rechts: Beides spart Wörter und lässt die Person
+          weg."
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: multiple-choice
+        id: markieren
+        text: Welche Merkmale von Fachsprache findest du im Absatz?
+        options:
+          - text: "Passiv: „wird … erhitzt“"
+            correct: true
+            info: Niemand wird genannt, der erhitzt.
+          - text: "lange Zusammensetzung: „Siedetemperatur“"
+            correct: true
+            info: Mehrere Wörter in einem.
+          - text: "Nominalstil: „erfolgt das Ablesen“"
+            correct: true
+            info: Die Handlung steckt im Nomen.
+          - text: "Anrede: „du“"
+            correct: false
+            info: Der Text spricht niemanden an.
+        explanation: Fachsprache zeigt sich im Wortschatz und im Satzbau.
+      - type: vue-component
+        id: netz
+        component: Wortnetz
+        props:
+          modus: verbinden
+          eintraege:
+            - wort: Myokardinfarkt
+              satz: Die Ärztin stellt einen Myokardinfarkt fest.
+              kandidaten:
+                - text: Herzinfarkt
+                  verbindung: Synonym
+                  probe: Es ersetzt das Fachwort, ohne dass sich der Sinn ändert.
+                - text: Erkrankung
+                  verbindung: Oberbegriff
+                  probe: Ein Myokardinfarkt ist eine Erkrankung.
+                - text: Infarktpatient
+                  verbindung: Wortfamilie
+                  probe: Darin steckt derselbe Stamm „Infarkt“.
+                - text: Herzklopfen
+                  verbindung: keine
+                  probe: Herzklopfen ist weder dasselbe noch eine Art davon.
+            - wort: Siedepunkt
+              satz: Der Siedepunkt von Wasser liegt bei 100 Grad Celsius (bei normalem Luftdruck).
+              kandidaten:
+                - text: Siedetemperatur
+                  verbindung: Synonym
+                  probe: Es ersetzt das Wort ohne Änderung des Sinns.
+                - text: Temperatur
+                  verbindung: Oberbegriff
+                  probe: Ein Siedepunkt ist eine Temperatur.
+                - text: sieden
+                  verbindung: Wortfamilie
+                  probe: Der Stamm „sied“ steckt in beiden.
+                - text: Kochtopf
+                  verbindung: keine
+                  probe: Ein Kochtopf ist nur ein Gegenstand dazu.
+        examples:
+          accepted:
+            - answer:
+                verbindungen:
+                  - Synonym
+                  - Oberbegriff
+                  - Wortfamilie
+                  - keine
+              seed: 1
+          rejected:
+            - answer:
+                verbindungen:
+                  - Gegenwort
+                  - Oberbegriff
+                  - Wortfamilie
+                  - keine
+              seed: 1
+      - type: vue-component
+        id: alltag
+        component: Regler
+        props:
+          modus: einordnen
+          links: Alltagssprache
+          rechts: Fachsprache
+          stufen: &id001
+            - Alltag
+            - eher Alltag
+            - gemischt
+            - eher Fach
+            - Fachsprache
+          aufgaben:
+            - text:
+                Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach
+                Beginn der Blasenbildung erfolgt das Ablesen des Thermometers.
+              stufe: 5
+              merkmal: Fachwort, Passiv, Nominalstil, keine Person.
+            - text: Ich mach das Wasser heiß und guck, wann es blubbert.
+              stufe: 1
+              merkmal: Alltagswörter wie „gucken“ und „blubbern“, Verben, eine Person.
+            - text: Ich erhitze das Wasser und lese die Temperatur ab, sobald es siedet.
+              stufe: 3
+              auch:
+                - 2
+                - 4
+              merkmal: „sieden“ ist fachlich, aber Verben und eine Person bleiben.
+            - text: Die Probe wird bis zum Sieden erwärmt.
+              stufe: 4
+              auch:
+                - 5
+              merkmal: Fachwort und Passiv, ein kurzer Satz.
+        examples:
+          accepted:
+            - answer: 5
+              seed: 1
+          rejected:
+            - answer: 1
+              seed: 1
+      - type: vue-component
+        id: verbal
+        component: Regler
+        props:
+          modus: einordnen
+          links: Verbalstil
+          rechts: Nominalstil
+          stufen:
+            - ganz verbal
+            - eher verbal
+            - gemischt
+            - eher nominal
+            - ganz nominal
+          aufgaben:
+            - text:
+                Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach
+                Beginn der Blasenbildung erfolgt das Ablesen des Thermometers.
+              stufe: 5
+              auch:
+                - 4
+              merkmal: Die Handlungen stehen in „Bestimmung“, „Beginn“, „Blasenbildung“ und „Ablesen“.
+            - text: Wir erhitzen die Lösung und lesen ab, sobald Blasen entstehen.
+              stufe: 1
+              merkmal: Die Handlungen stehen in den Verben.
+        examples:
+          accepted:
+            - answer: 5
+              seed: 1
+          rejected:
+            - answer: 1
+              seed: 1
+      - type: vue-component
+        id: fassung
+        component: Regler
+        props:
+          modus: fassung
+          links: Alltagssprache
+          rechts: Fachsprache
+          stufen: *id001
+          aufgaben:
+            - text: Ein Arzt berichtet einer Kollegin über eine Verletzung.
+              stufe: 5
+              merkmal: Unter Fachleuten zählen genaue Fachwörter.
+              fassungen:
+                - text: Er hat sich den Arm kaputt gemacht.
+                  stufe: 1
+                  merkmal: Alltagswörter.
+                - text: Sein Unterarm ist gebrochen.
+                  stufe: 3
+                  merkmal: Klar, aber allgemein.
+                - text: Es liegt eine Radiusfraktur vor.
+                  stufe: 5
+                  merkmal: Fachwort.
+        examples:
+          accepted:
+            - answer: 2
+              seed: 1
+          rejected:
+            - answer: 0
+              seed: 1
+      - type: open-task
+        id: nutzen
+        task: Erkläre in drei Sätzen, wann ein Fachwort hilft und wann es stört. Nutze ein Beispiel.
+        points:
+          - text: Du sagst, dass ein Fachwort genau festgelegt ist.
+            source: /stil/fachsprache/#ziel
+          - text: Du gibst ein Beispiel für ein Fachwort.
+            source: /stil/fachsprache/#merkmale
+          - text: Du sagst, für wen der Text ist.
+            kind: form
+        solution: Ein Fachwort hilft unter Fachleuten, weil es genau festgelegt ist, etwa „Radiusfraktur“. Für jemanden
+          ohne Vorwissen stört es, weil er es nicht kennt. Dann erklärt man es oder sagt „gebrochener Unterarm“.

@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title: Zwischen Dialekt und Standard
+description: Äußerungen auf dem Regler einordnen und sagen, wann Dialekt passt.
+competencies:
+  - dialekt
+scope:
+  "Die Seite lehrt, dass zwischen Dialekt und Standardsprache Stufen liegen, vor allem die regionale Umgangssprache.
+  Merkmale: Wörter, Laute und Grammatik. Dialekt zeigt Herkunft und Nähe; Standardsprache verstehen alle, sie passt
+  in Bewerbung, Prüfung, Nachrichten."
+blocks:
+  - type: self-test
+    question: Ist eine Äußerung immer entweder Dialekt oder Standardsprache?
+    options:
+      - text: Nein, es gibt Stufen dazwischen.
+        correct: true
+        info: "Viele mischen: ein paar regionale Wörter in sonst standardnaher Sprache."
+      - text: Ja, entweder oder.
+        correct: false
+        info: Die meisten Äußerungen liegen irgendwo dazwischen.
+    right: Genau.
+    wrong: Denk an jemanden, der „Semmel“ sagt und sonst wie in den Nachrichten spricht.
+  - type: section
+    id: ziel
+    title: Darum geht es
+    blocks:
+      - type: text
+        text: Der **Regler** hat fünf Stufen von **Dialekt** bis **Standardsprache**. In der Mitte liegt die **regionale
+          Umgangssprache**. **Danach kannst du** eine Äußerung einordnen und deine Wahl mit Merkmalen begründen.
+  - type: section
+    id: wann
+    title: Wann passt was?
+    blocks:
+      - type: table
+        caption: Was leistet welche Form?
+        header:
+          - Form
+          - passt, wenn …
+        rows:
+          - - Dialekt
+            - du Herkunft und Nähe zeigen willst, etwa in der Familie
+          - - Umgangssprache
+            - man sich kennt und locker redet
+          - - Standardsprache
+            - "alle verstehen sollen: Bewerbung, Nachrichten, Prüfung"
+  - type: section
+    id: uebung
+    title: Übung
+    blocks:
+      - type: vue-component
+        id: einordnen
+        component: Regler
+        props:
+          modus: einordnen
+          links: Dialekt
+          rechts: Standardsprache
+          stufen: &id001
+            - Dialekt
+            - eher Dialekt
+            - regionale Umgangssprache
+            - fast Standard
+            - Standardsprache
+          aufgaben:
+            - text: Ich hole noch zwei Semmeln beim Bäcker.
+              stufe: 4
+              merkmal: Die Sätze sind standardsprachlich gebaut, nur das Wort „Semmel“ ist regional.
+              auch:
+                - 5
+            - text: Wat maakst du?
+              stufe: 1
+              merkmal: „Wat“ und „maakst“ haben niederdeutsche Laute, fast nichts ist wie im Standard.
+            - text: Ich hol noch zwei Semmeln, der Paul kommt auch.
+              stufe: 3
+              merkmal: „hol“ ist verkürzt, „Semmel“ ist regional, vor dem Namen steht ein Artikel.
+            - text: Ich hole noch zwei Brötchen, Paul kommt auch.
+              stufe: 5
+              merkmal: Wörter, Laute und Grammatik entsprechen dem Standard.
+            - text: Ick hol noch zwee Schrippen.
+              stufe: 2
+              merkmal: „Ick“, „zwee“ und „Schrippen“ sind typisch für Berlin.
+              auch:
+                - 1
+                - 3
+        examples:
+          accepted:
+            - answer: 4
+              seed: 1
+            - answer: 5
+              seed: 1
+          rejected:
+            - answer: 1
+              seed: 1
+            - answer: 2
+              seed: 1
+      - type: vue-component
+        id: reihe
+        component: Regler
+        props:
+          modus: reihe
+          links: Dialekt
+          rechts: Standardsprache
+          stufen: *id001
+          aufgaben:
+            - text: Drei Menschen sagen dasselbe.
+              fassungen:
+                - text: Wat maakst du?
+                  stufe: 1
+                  merkmal: niederdeutsche Laute
+                - text: Was machst’n du?
+                  stufe: 3
+                  merkmal: verschliffen, aber Standardwörter
+                - text: Was machst du?
+                  stufe: 5
+                  merkmal: Standardsprache
+            - text: Drei Menschen bestellen.
+              fassungen:
+                - text: Ick will ’ne Schrippe.
+                  stufe: 1
+                  merkmal: „Ick“ und „Schrippe“
+                - text: Ich nehm eine Schrippe.
+                  stufe: 3
+                  merkmal: Standardsprache mit regionalem Wort, locker
+                - text: Ich möchte bitte ein Brötchen.
+                  stufe: 5
+                  merkmal: Standardsprache
+        examples:
+          accepted:
+            - answer:
+                - 0
+                - 1
+                - 2
+              seed: 1
+          rejected:
+            - answer:
+                - 2
+                - 1
+                - 0
+              seed: 1
+      - type: vue-component
+        id: fassung
+        component: Regler
+        props:
+          modus: fassung
+          links: Dialekt
+          rechts: Standardsprache
+          stufen: *id001
+          aufgaben:
+            - text: Jemand will Brötchen holen.
+              stufe: 3
+              merkmal: Regionale Umgangssprache mischt Regionales mit Standardnahem.
+              fassungen:
+                - text: Ik will en poor Brötchen halen.
+                  stufe: 1
+                  merkmal: "Niederdeutsche Laute: das ist Dialekt."
+                - text: Ich geh mal eben Semmeln holen.
+                  stufe: 3
+                  merkmal: Locker, mit regionalem Wort.
+                - text: Ich werde nun Brötchen erwerben.
+                  stufe: 5
+                  merkmal: Förmliche Standardsprache.
+            - text: Ein Reporter berichtet im Fernsehen über ein Feuer.
+              stufe: 5
+              merkmal: Nachrichten sollen alle verstehen.
+              fassungen:
+                - text: Dat Füür brennt noch.
+                  stufe: 1
+                  merkmal: Niederdeutsch.
+                - text: Das brennt noch voll, ey.
+                  stufe: 3
+                  merkmal: Lockere Umgangssprache.
+                - text: Das Feuer brennt noch.
+                  stufe: 5
+                  merkmal: Standardsprache.
+        examples:
+          accepted:
+            - answer: 1
+              seed: 1
+          rejected:
+            - answer: 0
+              seed: 1
+      - type: single-choice
+        id: passt
+        text: In welcher Situation passt Dialekt besonders gut?
+        options:
+          - text: Beim Gespräch mit der Oma, die auch so spricht
+            correct: true
+            info: Dialekt zeigt Nähe und gemeinsame Herkunft.
+          - text: Im Anschreiben einer Bewerbung
+            correct: false
+            info: Dort erwartet man Standardsprache.
+          - text: In den Fernsehnachrichten für das ganze Land
+            correct: false
+            info: Dort sollen alle alles verstehen.
+        explanation: Wann passt was, hängt davon ab, wer zuhört und was man zeigen will.
+      - type: open-task
+        id: vergleich
+        task: "Jemand sagt: „Dialekt ist schlechtes Deutsch.“ Antworte in drei bis vier Sätzen und nenne ein Merkmal
+          eines Dialekts."
+        points:
+          - text: Du sagst, dass Dialekte eigene Regeln haben.
+            source: /dialekt/merkmale/#ziel
+          - text: Du nennst ein Merkmal bei Wörtern, Lauten oder Grammatik.
+            source: /dialekt/merkmale/#woerter
+          - text: Du sagst, was Dialekt leistet, zum Beispiel Nähe oder Herkunft zeigen.
+            source: /dialekt/regler/#wann
+          - text: Du schreibst sachlich und in ganzen Sätzen.
+            kind: form
+        solution:
+          Dialekt ist kein schlechtes Deutsch, sondern hat eigene Regeln. Im Niederdeutschen sagt man zum Beispiel
+          „maken“ für „machen“. Dialekt zeigt, woher jemand kommt, und schafft Nähe. Die Standardsprache ist dort wichtig,
+          wo alle verstehen sollen.
