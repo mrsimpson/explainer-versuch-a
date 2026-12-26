@@ -66,66 +66,66 @@ blocks:
               sache:
                 - text: Das Licht brennt noch.
                   richtig: true
-                - text: Du verschwendest absichtlich Strom.
-                - text: Ich möchte, dass du gehst.
+                - text: Du bist nachlässig.
+                - text: Der Strom ist teurer geworden.
               beziehung:
                 - text: Ich ärgere mich über dich und halte dich für nachlässig.
                   richtig: true
-                - text: Ich finde, du bist mir gleichgültig geworden, und lobe dich.
-                - text: Ich bitte dich um Hilfe beim Kochen.
+                - text: Das Licht ist an.
+                - text: Ich mache mir Sorgen, dass du im Dunkeln stolperst.
               signal: „schon wieder“ zeigt, dass sich etwas wiederholt und ärgert.
-            - situation: Zwei Freunde warten am Bahnhof. Die eine sieht auf die Uhr.
+            - situation: Zwei Freunde haben sich um vier verabredet. Die eine zeigt auf die Uhr und seufzt.
               aeusserung: Es ist zehn nach vier.
               sache:
                 - text: Es ist 16:10 Uhr.
                   richtig: true
+                - text: Du bist unzuverlässig.
                 - text: Der Zug ist abgefahren.
-                - text: Die Uhr geht falsch.
               beziehung:
                 - text: Du bist spät, und das nervt mich.
                   richtig: true
+                - text: Es ist kurz nach vier.
                 - text: Ich freue mich, dass du so früh bist.
-                - text: Ich kenne dich nicht.
-              signal: Der Blick auf die Uhr, während man wartet, macht aus der Zeit einen Vorwurf.
-            - situation: Ein Trainer spricht nach dem Spiel, ruhig und mit einem Lächeln.
+              signal: Der Fingerzeig auf die Uhr und das Seufzen machen aus der Zeitangabe einen Vorwurf.
+            - situation: Ein Trainer sagt es nach dem Spiel, ruhig und mit einem Lächeln. Letzte Woche waren es acht.
               aeusserung: Du hast heute nur zwei Pässe verfehlt.
               sache:
                 - text: Zwei Pässe kamen nicht an.
                   richtig: true
-                - text: Das Spiel ist verloren.
-                - text: Du hast nie gut gepasst.
+                - text: Ich bin zufrieden mit dir.
+                - text: Das Spiel wurde gewonnen.
               beziehung:
                 - text: Ich sehe, dass du dich verbessert hast, und freue mich.
                   richtig: true
-                - text: Ich will dich aus der Mannschaft werfen.
-                - text: Du bist mir egal.
+                - text: Zwei Pässe gingen daneben.
+                - text: Ich halte dich für einen schlechten Spieler.
               signal: Das Lächeln und das Wort „nur“ machen daraus ein Lob.
             - situation: Eine Mutter steht mit verschränkten Armen in der Tür.
-              aeusserung: Deine Schuhe stehen im Flur.
+              aeusserung: Deine Schuhe stehen schon wieder im Flur.
               sache:
-                - text: Die Schuhe sind im Flur.
+                - text: Die Schuhe stehen im Flur.
                   richtig: true
-                - text: Die Schuhe sind kaputt.
-                - text: Du sollst neue Schuhe kaufen.
+                - text: Du bist unordentlich.
+                - text: Die Schuhe sind schmutzig.
               beziehung:
                 - text: Ich erwarte, dass du sie wegräumst, und bin ungeduldig.
                   richtig: true
-                - text: Ich bewundere deine Ordnung.
+                - text: Im Flur stehen Schuhe.
                 - text: Ich möchte dir neue Schuhe schenken.
-              signal: Die verschränkten Arme zeigen Ablehnung.
-            - situation: Ein Mitschüler sagt es leise und freundlich.
-              aeusserung: Frau Aydin hat gesagt, wir schreiben morgen eine Arbeit.
+              signal: Die verschränkten Arme und „schon wieder“ zeigen Ärger.
+            - situation: Eine Mitschülerin sagt es leise und freundlich, weil du gestern gefehlt hast.
+              aeusserung: Morgen schreiben wir übrigens eine Arbeit.
               sache:
                 - text: Morgen wird eine Arbeit geschrieben.
                   richtig: true
-                - text: Der Lehrer ist krank.
-                - text: Die Arbeit fällt aus.
+                - text: Ich denke an dich.
+                - text: Die Arbeit ist schwer.
               beziehung:
-                - text: Ich denke an dich und warne dich vor.
+                - text: Ich denke an dich und will, dass du vorbereitet bist.
                   richtig: true
-                - text: Ich halte dich für dumm.
-                - text: Ich will dir drohen.
-              signal: Der freundliche Ton zeigt Fürsorge.
+                - text: Die Arbeit ist morgen.
+                - text: Ich halte dich für vergesslich und dumm.
+              signal: Der freundliche Ton und „übrigens“ zeigen Fürsorge.
         examples:
           accepted:
             - answer:

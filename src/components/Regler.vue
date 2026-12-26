@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // A scale between two poles with five steps: the input of a task, its logic in Regler.ts.
-import { computed, ref } from "vue";
+import { computed, ref, useId } from "vue";
 import { generate, type Answer, type Aufgabe, type Aussage } from "./Regler.ts";
 
 const props = defineProps<{
@@ -20,6 +20,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ answer: [Answer] }>();
 
+const id = useId();
 const task = computed(() => generate(props.seed, props));
 const chosen = ref<number>();
 const list = ref<number[]>([...task.value.zeigen]);
@@ -51,12 +52,7 @@ function move(place: number, by: number): void {
       <p class="regler-aeusserung">„{{ task.text }}“</p>
       <div class="regler-stufen">
         <label v-for="(name, index) in stufen" :key="index" :class="{ an: chosen === index + 1 }">
-          <input
-            type="radio"
-            :name="`regler-${seed}-${modus}-${links}`"
-            :checked="chosen === index + 1"
-            @change="choose(index + 1)"
-          />
+          <input type="radio" :name="id" :checked="chosen === index + 1" @change="choose(index + 1)" />
           <span>{{ index + 1 }}. {{ name }}</span>
         </label>
       </div>
@@ -68,7 +64,7 @@ function move(place: number, by: number): void {
       </legend>
       <div class="regler-fassungen">
         <label v-for="index in task.zeigen" :key="index" :class="{ an: chosen === index }">
-          <input type="radio" :name="`fassung-${seed}-${links}`" :checked="chosen === index" @change="choose(index)" />
+          <input type="radio" :name="id" :checked="chosen === index" @change="choose(index)" />
           <span>{{ task.fassungen[index]?.text }}</span>
         </label>
       </div>
