@@ -24,11 +24,12 @@ blocks:
     title: Darum geht es
     blocks:
       - type: text
-        text: "**Danach kannst du** Mittel der Beeinflussung in Sätzen markieren und eine Äußerung in eine informierende
+        text:
+          "Nach den einzelnen Wörtern geht es um ganze Sätze. **Danach kannst du** Mittel der Beeinflussung in Sätzen finden und eine Äußerung in eine informierende
           umschreiben."
   - type: section
     id: regel
-    title: Fragen, die entlarven
+    title: Mittel erkennen
     blocks:
       - type: table
         caption: Mittel und Prüffrage
@@ -52,6 +53,12 @@ blocks:
               Ohne Mittel steht ein Satz bei **informiert**. Ein beschönigendes Wort, ein Schlagwort oder eine Verallgemeinerung
               schiebt ihn um **eine** Stufe, eine suggestive oder rhetorische Frage um **zwei**. Mehr als Stufe 5 geht
               nicht.
+      - type: definition
+        term: suggestive Frage
+        explanation: Eine Frage, die die Antwort schon vorgibt.
+      - type: definition
+        term: rhetorische Frage
+        explanation: Eine Frage, die keine Antwort erwartet, weil sie diese voraussetzt.
   - type: section
     id: lang
     title: Ein Elternbrief
@@ -77,9 +84,9 @@ blocks:
           rechts: beeinflussen
           stufen:
             - informiert
-            - eher informierend
-            - gemischt
-            - eher beeinflussend
+            - leicht beeinflussend
+            - deutlich beeinflussend
+            - sehr beeinflussend
             - beeinflusst stark
           bauplan: einfluss
           aussagen:
@@ -90,7 +97,7 @@ blocks:
               suggestiv: Sie wollen doch auch nicht, dass das Freibad verfällt?
               rhetorisch: Wer will schon in einem kaputten Becken schwimmen?
             - neutral: Die Schule beginnt ab September eine halbe Stunde später.
-              beschoenigt: Ab September wird der Schulbeginn sanft nach hinten verschoben.
+              beschoenigt: Ab September wird der Schulbeginn behutsam angepasst.
               schlagwort: Endlich mehr Freiheit für alle!
               verallgemeinerung: Alle Jugendlichen sind morgens müde.
               suggestiv: Sie finden doch auch, dass Kinder ausschlafen sollten?
@@ -101,7 +108,7 @@ blocks:
               verallgemeinerung: In solchen Zeiten muss jede Firma sparen.
               suggestiv: Sie wollen doch nicht, dass die ganze Firma schließt?
               rhetorisch: Was nützen Stellen, die niemand bezahlen kann?
-            - neutral: Die Bahnlinie 3 fährt in den Ferien nur jede Stunde.
+            - neutral: Die Bahnlinie 3 fährt in den Ferien einmal pro Stunde.
               beschoenigt: In den Ferien wird die Bahnlinie 3 auf Stundentakt optimiert.
               schlagwort: Ein Gewinn für die Umwelt.
               verallgemeinerung: In den Ferien fährt ja niemand Bahn.

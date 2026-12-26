@@ -24,8 +24,7 @@ blocks:
     title: Darum geht es
     blocks:
       - type: text
-        text: Der **Regler** hat fünf Stufen von **Dialekt** bis **Standardsprache**. In der Mitte liegt die **regionale
-          Umgangssprache**. **Danach kannst du** eine Äußerung einordnen und deine Wahl mit Merkmalen begründen.
+        text: "Die Merkmale von der Seite davor helfen dir hier. Der **Regler** hat fünf Stufen von **Dialekt** bis **Standardsprache**. In der Mitte liegt die **regionale Umgangssprache**: regionale Wörter und verkürzte Formen, aber überall verständlich. **Danach kannst du** eine Äußerung einordnen und deine Wahl mit Merkmalen begründen. Ein einziges regionales Wort: Stufe 4. Fast alles anders: Stufe 1."
   - type: section
     id: wann
     title: Wann passt was?
@@ -42,6 +41,9 @@ blocks:
             - man sich kennt und locker redet
           - - Standardsprache
             - "alle verstehen sollen: Bewerbung, Nachrichten, Prüfung"
+      - type: definition
+        term: Umgangssprache
+        explanation: Die lockere Sprache des Alltags, oft regional gefärbt.
   - type: section
     id: uebung
     title: Übung
@@ -63,8 +65,6 @@ blocks:
             - text: Ich hole noch zwei Semmeln beim Bäcker.
               stufe: 4
               merkmal: Die Sätze sind standardsprachlich gebaut, nur das Wort „Semmel“ ist regional.
-              auch:
-                - 5
             - text: Wat maakst du?
               stufe: 1
               merkmal: „Wat“ und „maakst“ haben niederdeutsche Laute, fast nichts ist wie im Standard.
@@ -76,15 +76,14 @@ blocks:
               merkmal: Wörter, Laute und Grammatik entsprechen dem Standard.
             - text: Ick hol noch zwee Schrippen.
               stufe: 2
-              merkmal: „Ick“, „zwee“ und „Schrippen“ sind typisch für Berlin.
+              merkmal: „Ick“, „zwee“ und „Schrippen“ sind typisch für die Sprechweise in Berlin.
               auch:
                 - 1
-                - 3
         examples:
           accepted:
             - answer: 4
               seed: 1
-            - answer: 5
+            - answer: 4
               seed: 1
           rejected:
             - answer: 1
@@ -148,7 +147,7 @@ blocks:
               stufe: 3
               merkmal: Regionale Umgangssprache mischt Regionales mit Standardnahem.
               fassungen:
-                - text: Ik will en poor Brötchen halen.
+                - text: Ik will en poor Rundstücken halen.
                   stufe: 1
                   merkmal: "Niederdeutsche Laute: das ist Dialekt."
                 - text: Ich geh mal eben Semmeln holen.

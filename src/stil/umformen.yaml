@@ -3,8 +3,8 @@ title: Sätze umformen
 description: Vom Verbalstil in den Nominalstil und zurück.
 competencies:
   - nominalstil-und-verbalstil
-scope: "Die Seite lehrt das Umformen: Aus dem Verb wird ein Nomen, das Subjekt steht danach im Genitiv, aus dem
-  Zeitwort nachdem, bevor oder während wird nach, vor oder während mit Genitiv. Rückwärts wird aus Nomen und Genitiv
+scope:
+  "Die Seite lehrt das Umformen: Aus dem Verb wird ein Nomen, das Subjekt steht danach im Genitiv, aus der Konjunktion nachdem, bevor, während oder weil wird die Präposition nach, vor, während oder wegen mit Genitiv. Gibt es ein Objekt, steht dieses im Genitiv und die handelnde Person mit durch. Rückwärts wird aus Nomen und Genitiv
   wieder Verb und Subjekt. Sinn und Fälle müssen stimmen."
 blocks:
   - type: self-test
@@ -36,10 +36,12 @@ blocks:
         rows:
           - - 1. Aus dem Verb wird ein Nomen.
             - landen → die Landung
-          - - 2. Das Subjekt steht jetzt im Genitiv.
-            - der Kühlschrank → des Kühlschranks
-          - - 3. Aus dem Zeitwort wird eine Präposition.
-            - nachdem → nach, bevor → vor, während → während
+          - - 2. Ohne Objekt steht das Subjekt jetzt im Genitiv.
+            - der Kühlschrank landet → die Landung des Kühlschranks
+          - - 3. Mit Objekt steht das Objekt im Genitiv und das Subjekt mit „durch“.
+            - sie befragt die Zeugen → die Befragung der Zeugen durch die Jury
+          - - 4. Aus der Konjunktion wird eine Präposition.
+            - nachdem → nach, bevor → vor, während → während, weil → wegen
       - type: example
         title: Beispiel
         blocks:
@@ -48,6 +50,8 @@ blocks:
               **Verbal:** Bevor die Jury entschied, befragte sie die Zeugen.
 
               **Nominal:** Vor der Entscheidung der Jury erfolgte die Befragung der Zeugen durch die Jury.
+
+              **Zurück:** Du gehst die Schritte umgekehrt. Aus „nach der Ankunft des Zuges“ wird „nachdem der Zug angekommen war“.
   - type: section
     id: uebung
     title: Übung
@@ -95,17 +99,20 @@ blocks:
                 - 3
                 - 4
               seed: 1
-      - type: matching
-        id: praeposition
-        text: Was wird aus dem Zeitwort?
-        pairs:
-          - left: nachdem
-            right: nach
-          - left: bevor
-            right: vor
-          - left: während (mit Nebensatz)
-            right: während (mit Genitiv)
-        explanation: Aus dem Nebensatz wird eine Wortgruppe mit Präposition.
+      - type: single-choice
+        id: konjunktion
+        text: Aus „Weil es regnete, blieben wir drinnen“ wird „Trotz des Regens blieben wir drinnen“. Was ist falsch?
+        options:
+          - text: Der Sinn. Es müsste „Wegen des Regens“ heißen.
+            correct: true
+            info: „trotz“ heißt „obwohl“, nicht „weil“.
+          - text: Der Fall. Es müsste „Trotz der Regen“ heißen.
+            correct: false
+            info: „des Regens“ ist der richtige Genitiv.
+          - text: Nichts. Beide Sätze sagen dasselbe.
+            correct: false
+            info: Im ersten ist der Regen der Grund, im zweiten ein Hindernis, das nicht zählt.
+        explanation: Prüfe beim Umformen, ob die Präposition dasselbe sagt wie die Konjunktion.
       - type: single-choice
         id: genitiv
         text: „Der Zug kommt an.“ Wie heißt die Nomengruppe?

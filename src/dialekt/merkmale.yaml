@@ -9,11 +9,11 @@ scope: "Die Seite lehrt drei Arten von Merkmalen eines Dialekts oder einer regio
   Artikel vor Vornamen (der Paul)."
 blocks:
   - type: self-test
-    question: Du bist in Hamburg und willst ein Brötchen. Welches Wort hörst du dort beim Bäcker?
+    question: Welches alte Hamburger Wort für Brötchen kennst du vielleicht?
     options:
       - text: Rundstück
         correct: true
-        info: So heißt es in Hamburg.
+        info: So heißt es traditionell in Hamburg. Viele sagen heute auch dort „Brötchen“.
       - text: Weckle
         correct: false
         info: Weckle sagt man im Südwesten.
@@ -54,8 +54,9 @@ blocks:
     title: Laute
     blocks:
       - type: text
-        text: "Im **Niederdeutschen**, im Norden, klingen manche Wörter anders als im Hochdeutschen: Dort stehen **t,
-          p, k**, wo das Hochdeutsche **ss, pf, ch** hat."
+        text:
+          "Im **Niederdeutschen**, im Norden, klingen manche Wörter anders als in der Standardsprache: Dort stehen **t,
+          p, k**, wo die Standardsprache **ss oder z, pf oder f, ch** hat. In Berlin hörst du außerdem „ick“ für „ich“ und „zwee“ für „zwei“."
       - type: table
         caption: Niederdeutsch und Standardsprache
         header:
@@ -76,6 +77,16 @@ blocks:
         text: "Im Süden hört man oft einen **Artikel vor Vornamen**: „**Der** Paul kommt gleich.“ In der Standardsprache
           heißt es: „Paul kommt gleich.“"
   - type: section
+    id: begriffe
+    title: Zwei Begriffe
+    blocks:
+      - type: definition
+        term: Dialekt
+        explanation: Die Sprache einer Gegend mit eigenen Wörtern, Lauten und Regeln.
+      - type: definition
+        term: Standardsprache
+        explanation: Die Form, die im ganzen Sprachgebiet verstanden wird, etwa in Schule und Nachrichten.
+  - type: section
     id: uebung
     title: Übung
     blocks:
@@ -94,15 +105,15 @@ blocks:
         explanation: Wortschatz ist das Merkmal, das man am schnellsten hört.
       - type: matching
         id: lautpaare
-        text: Ordne die niederdeutsche Form der Standardform zu.
+        text: "Neue Wörter, gleiche Regel: Ordne die niederdeutsche Form der Standardform zu."
         pairs:
-          - left: Water
-            right: Wasser
-          - left: Appel
-            right: Apfel
-          - left: maken
-            right: machen
-        explanation: t, p, k im Niederdeutschen stehen oft für ss, pf, ch.
+          - left: Tied
+            right: Zeit
+          - left: Pann
+            right: Pfanne
+          - left: slapen
+            right: schlafen
+        explanation: t, p, k im Niederdeutschen stehen oft für ss oder z, pf oder f, ch.
       - type: single-choice
         id: art
         text: „Der Paul kommt gleich.“ Welche Art von Merkmal ist der Artikel vor „Paul“?

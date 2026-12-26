@@ -37,7 +37,7 @@ Block; die letzte ist oft ein `open-task`. Jede Seite hat `scope`. Keine Rahmeng
 Anrede „du“. Feste Wörter: Regler, Pol, Stufe, Merkmal, Wortnetz, Steckbrief, Ursache, Wertung, Sachebene,
 Beziehungsebene, Nominalstil, Verbalstil, Standardsprache, Umgangssprache, Dialekt, Mittel der Beeinflussung.
 Ursachen (genau diese fünf): Sprachkontakt, neue Sache oder Technik, Sprachökonomie, digitale Kommunikation, Wandel der
-Norm. Wertung: aufwertend, neutral, abwertend. Kein Dialekt wird als falsch oder lustig vorgeführt.
+Norm. Wertung: aufwertend, beschönigend, neutral, abwertend. Kein Dialekt wird als falsch oder lustig vorgeführt.
 
 ## Exercise patterns
 
@@ -71,8 +71,8 @@ auch als Text.
 - DWDS (dwds.de): Fenster, chillen, Smartphone, Kita, Akku, googeln, liken, backen, melken, wegen, Semmel, Schrippe,
   Weck, Rundstück, Preisanpassung, Nullwachstum, freisetzen. Geprüft am 26.12.2026.
 - Wikipedia: Brötchen (Regionen), Artikel (Artikel vor Namen im Süden).
-- Froschkönig-Satz (1857): Wortlaut aus dem Gedächtnis, **nicht** am Text geprüft (Wikisource antwortete mit 429).
-- Water, Appel, maken, „Wat maakst du?“, „ick“, „zwee“: nicht an einer eigenen Quelle geprüft.
+- Froschkönig (7. Auflage 1857): Satzanfang an Wikisource geprüft. Rechtschreibreform: beschlossen 1996, gültig seit 1998 (Wikipedia).
+- Water, Appel, maken, Tied, Pann, slapen, „Rundstücken halen“, „Wat maakst du?“, „ick“, „zwee“: nicht an einer eigenen Quelle geprüft.
 - Fachliche Sätze (Masse, Siedepunkt, Myokardinfarkt): Schulwissen, nicht an einer Quelle geprüft.
 - Alle Gruppen in Kapitel abwertung sind erfunden. Die Beispiele hat noch kein zweiter Mensch gegengelesen.
 
@@ -86,4 +86,8 @@ auch als Text.
 
 - Ein Export `show` in der Logik einer Komponente verlangt auch `template`, `params` und `mistakes`; deshalb heißt er `asText`.
 - Beispieltabellen nennen andere Wörter als die Aufgaben darunter; Beschriftungen (Zeitleiste) verraten die Antwort nicht.
+- Reglerstufen heißen an den Rändern „fast nur …“, wenn eine andere Aufgabe lehrt, dass es das Reine nicht gibt.
+- Rückmeldung nach falscher Antwort sagt, worauf man achten soll, nicht die Lösung. Nachbarstufen (`auch`) sparsam und erklärbar.
+- Jeder Fachbegriff, den eine Seite verwendet, bekommt einen `definition`-Block (daraus entsteht das Glossar).
+- Erfundene Gruppen werden beim ersten Auftreten vorgestellt; reale Gruppen (auch „Jungs“) stehen in keinem abwertenden Beispiel.
 - Typen der `props` als ausgeschriebene Literale, nicht aus `typeof LISTE[number]` abgeleitet.

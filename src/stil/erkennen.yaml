@@ -45,8 +45,17 @@ blocks:
         blocks:
           - type: text
             text: "**Nützlich** ist der Nominalstil, wenn es kurz und genau sein soll, etwa in einer Überschrift oder
-              einem Protokoll. **Schädlich** ist er, wenn viele Nomen aneinanderhängen: Man sieht nicht mehr, wer etwas
-              tut."
+              einem Protokoll. **Schädlich** ist er, wenn viele Nomen aneinanderhängen: Man sieht nicht mehr, wer etwas tut."
+          - type: text
+            text:
+              "Auf dem Regler: Stehen beide Handlungen in Verben, ist es Stufe 1. Steht eine in einem Nomen, Stufe 3.
+              Stehen beide in Nomen, Stufe 5."
+      - type: definition
+        term: Verbalstil
+        explanation: Sätze, in denen Verben die Handlung tragen.
+      - type: definition
+        term: Nominalstil
+        explanation: Sätze, in denen Nomen die Handlung tragen.
   - type: section
     id: uebung
     title: Übung
@@ -101,15 +110,15 @@ blocks:
         explanation: Nominalstil erkennst du am Nomen, das eine Handlung nennt.
       - type: single-choice
         id: schadet
-        text: Wann schadet der Nominalstil?
+        text: „Nach der Befragung der Zeugen der Jury begann die Pause.“ Was ist hier das Problem?
         options:
-          - text: Wenn viele Nomen aneinanderhängen und unklar bleibt, wer etwas tut.
+          - text: Man erkennt nicht sicher, wer wen befragt hat.
             correct: true
-            info: Dann wird der Satz schwer zu lesen.
-          - text: Immer, weil Nomen falsch sind.
+            info: Hat die Jury die Zeugen befragt, oder wurden die Zeugen der Jury befragt?
+          - text: Nomen sind in diesem Satz verboten.
             correct: false
             info: Nominalstil ist nicht falsch.
-          - text: Nur in gesprochener Sprache, weil man dort keine Nomen nutzt.
+          - text: Der Satz steht in der falschen Zeit.
             correct: false
-            info: Auch gesprochene Sätze haben Nomen.
-        explanation: Entscheidend ist, ob die Lesenden noch leicht verstehen, wer was tut.
+            info: Die Zeitform stimmt.
+        explanation: Zu viele Nomen hintereinander verstecken, wer etwas tut.

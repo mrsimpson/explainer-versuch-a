@@ -90,6 +90,16 @@ Nicht umgesetzt: Zählung „Aufgabe Nr.“, grauer „Prüfen“-Knopf, Wiederh
 
 **Hinweis zum Plan:** Die Aufgabe „Selbsteinschätzung“ (Commit, erste Aufgabe) ist versehentlich abgehakt. Sie wurde **nicht** gemacht: Die App hat keine Selbsteinschätzung. `plan done` hakt in der Phase Commit nur dort ab; die drei nachgeholten Prüfaufgaben in Code bleiben deshalb offen und gelten mit den Einträgen hier.
 
+**Subject Check aller Seiten (nachgeholt, eigener Unteragent):** 7 sachliche Fehler, 6 strittige Punkte, 4 sprachliche Fehler, 16 als zu leicht genannte Aufgaben; Anteil über Wiederholen hinaus 31 von 55, ohne Steigerung.
+
+**Whole-app Check (nachgeholt, eigener Unteragent):** 6 große Probleme (Umformen-Regel unvollständig, verratene Antwort, Verallgemeinerung/Klischee unklar, Reglerbewertung uneinheitlich, Widerspruch bei den Ebenen, Zorkianer nicht vorgestellt) und rund 25 Einzelbefunde je Seite.
+
+Geändert: „Konjunktion“ statt „Zeitwort“; Umformregel mit Objekt, „durch“, „weil → wegen“ und Rückweg; kaputter Satz und Siedesatz in der Fachsprache; Märchenzitat bis zum „daß“ verlängert, Reform „gilt seit 1998“, Lösung nicht mehr über der offenen Aufgabe vorgesagt; Witz, „Jungs“-Beispiel, verratenes „(ein Klischee)“, Zorkianer vorgestellt, Muster abgegrenzt, reale Merkmale benannt; Wertung „beschönigend“; Rundstück als altes Wort; Reglerstufen und Nachbarstufen bereinigt, Zählweise erklärt; Wortnetz-Proben mit dem echten Wort; Rückmeldung zu gebauten Reglersätzen verrät die Stufe nicht mehr; Sprachfehler; Verbindungssätze zwischen Seiten; Glossar um Begriffe ergänzt; neue Aufgaben (neue niederdeutsche Wörter, Fehler finden, mehrdeutiger Nominalsatz).
+
+Nicht umgesetzt: die übrigen Vorschläge für schwerere Aufgaben (Daten deuten, Vorhersagen, eigener Abschlusstext) und eine Steigerung über die Kapitel – das ist ein Ausbauschritt, kein Fehlerfix. Kleine Vorräte („Neue Aufgabe“ wiederholt sich). Ungrammatische Ablenker beim Umformen bleiben, sie prüfen die Fälle. Keine Rahmengeschichte und keine wiederkehrenden Figuren (Auftrag: kein Anker). Wiederholung der Startseiten-Einleitung, Kennungen „deutsch/…“ auf den Wiederholungsseiten und Fotoabgabe kommen aus app-templates. Berlinisch bleibt auf der Seite als regionale Sprechweise. „Wandel der Norm“ bleibt als Ursache im Steckbrief.
+
+Ungeprüft nach den Änderungen: Die geänderten Seiten hat kein Prüfer ein zweites Mal gesehen. Niederdeutsche Formen sind nicht an einem Wörterbuch geprüft.
+
 ## Explore
 
 <!--

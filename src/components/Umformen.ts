@@ -76,7 +76,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
   if (task.art === "karten") return `Die Reihenfolge ergibt noch keinen richtigen Satz. ${hint}`;
   const error = typeof answer === "number" ? task.options[answer]?.error : undefined;
   if (error === "fall") return `Ein Fall stimmt nicht. ${hint}`;
-  return `Der Sinn hat sich verschoben: Prüfe das Zeitwort und wer was tut. ${hint}`;
+  return `Der Sinn hat sich verschoben: Prüfe die Konjunktion oder Präposition und wer was tut. ${hint}`;
 }
 
 export function asText(answer: Answer, task: Task): string {

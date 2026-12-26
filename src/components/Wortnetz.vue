@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A word net: the core word with candidates around it, or its profile card. Logic in Wortnetz.ts.
 import { computed, ref, useId } from "vue";
-import { generate, PROBEN, ursachen, VERBINDUNGEN, WERTUNGEN, type Answer, type Eintrag } from "./Wortnetz.ts";
+import { generate, probe, ursachen, VERBINDUNGEN, WERTUNGEN, type Answer, type Eintrag } from "./Wortnetz.ts";
 
 const props = defineProps<{
   modus: "verbinden" | "steckbrief";
@@ -57,7 +57,7 @@ function send(): void {
         <summary>Die Proben</summary>
         <ul>
           <li v-for="name in VERBINDUNGEN" :key="name">
-            <strong>{{ name }}:</strong> {{ PROBEN[name] }}
+            <strong>{{ name }}:</strong> {{ probe(name, task.wort) }}
           </li>
         </ul>
       </details>

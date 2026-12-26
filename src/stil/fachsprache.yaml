@@ -9,8 +9,7 @@ scope:
   Masse (in Kilogramm) gegenüber Gewicht im Alltag. Fachsprache und Nominalstil treten oft zusammen auf."
 blocks:
   - type: self-test
-    question: Im Alltag sagt man „Ich wiege 60 Kilo“. In der Physik heißt das, was in Kilogramm gemessen wird, anders.
-      Wie?
+    question: Im Alltag sagt man „Ich wiege 60 Kilo“. Welche physikalische Größe gibst du damit an?
     options:
       - text: Masse
         correct: true
@@ -25,7 +24,8 @@ blocks:
     title: Darum geht es
     blocks:
       - type: text
-        text: Jedes Fach hat Wörter, die **genau festgelegt** sind. **Danach kannst du** Merkmale einer Fachsprache
+        text:
+          Zuletzt ging es um Nominalstil. Er steckt oft in der Sprache der Fächer. Jedes Fach hat Wörter, die **genau festgelegt** sind. **Danach kannst du** Merkmale einer Fachsprache
           an Wortschatz und Satzbau zeigen.
   - type: section
     id: merkmale
@@ -41,24 +41,25 @@ blocks:
             - Myokardinfarkt statt Herzinfarkt
           - - lange Zusammensetzung
             - Siedetemperatur
-          - - Passiv und Sätze ohne Person
+          - - "Passiv: Es wird etwas getan, ohne zu sagen, von wem"
             - Die Lösung wird erhitzt.
           - - Nominalstil
             - das Ablesen des Thermometers
+      - type: definition
+        term: Fachsprache
+        explanation: Die Sprache eines Fachs, mit genau festgelegten Wörtern.
   - type: section
     id: absatz
     title: Ein Absatz wie im Schulbuch
     blocks:
       - type: quote
-        text: Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach
-          Beginn der Blasenbildung erfolgt das Ablesen des Thermometers.
+        text: Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach Erreichen des Siedepunkts erfolgt das Ablesen des Thermometers.
         origin:
           author: eigener Beispieltext
         source: für diese App geschrieben
         licence: CC0-1.0
       - type: text
-        text: "Fachsprache und Nominalstil gehen oft zusammen nach rechts: Beides spart Wörter und lässt die Person
-          weg."
+        text: "Fachsprache und Nominalstil treten oft zusammen auf: Beide sind knapp und lassen oft weg, wer etwas tut."
   - type: section
     id: uebung
     title: Übung
@@ -80,6 +81,9 @@ blocks:
             correct: false
             info: Der Text spricht niemanden an.
         explanation: Fachsprache zeigt sich im Wortschatz und im Satzbau.
+      - type: text
+        text: Im Wortnetz gibst du für jedes Wort an, wie es mit dem Wort in der Mitte verbunden ist. Unter „Die
+          Proben“ steht, wie du das prüfst.
       - type: vue-component
         id: netz
         component: Wortnetz
@@ -147,9 +151,7 @@ blocks:
             - eher Fach
             - Fachsprache
           aufgaben:
-            - text:
-                Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach
-                Beginn der Blasenbildung erfolgt das Ablesen des Thermometers.
+            - text: Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach Erreichen des Siedepunkts erfolgt das Ablesen des Thermometers.
               stufe: 5
               merkmal: Fachwort, Passiv, Nominalstil, keine Person.
             - text: Ich mach das Wasser heiß und guck, wann es blubbert.
@@ -187,14 +189,10 @@ blocks:
             - eher nominal
             - ganz nominal
           aufgaben:
-            - text:
-                Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach
-                Beginn der Blasenbildung erfolgt das Ablesen des Thermometers.
+            - text: Zur Bestimmung der Siedetemperatur wird die Lösung im Becherglas unter ständigem Rühren erhitzt. Nach Erreichen des Siedepunkts erfolgt das Ablesen des Thermometers.
               stufe: 5
-              auch:
-                - 4
-              merkmal: Die Handlungen stehen in „Bestimmung“, „Beginn“, „Blasenbildung“ und „Ablesen“.
-            - text: Wir erhitzen die Lösung und lesen ab, sobald Blasen entstehen.
+              merkmal: Die Handlungen stehen in „Bestimmung“, „Erreichen“ und „Ablesen“.
+            - text: Wir erhitzen die Lösung und lesen ab, sobald sie siedet.
               stufe: 1
               merkmal: Die Handlungen stehen in den Verben.
         examples:

@@ -48,6 +48,8 @@ export interface Task {
   /** The right steps, first the usual one (einordnen, fassung). */
   stufen: number[];
   merkmal: string;
+  /** For a built task: what to look at after a wrong answer, without naming the step. */
+  tipp?: string;
   /** Versions or utterances, in the order of the stock. */
   fassungen: Fassung[];
   /** The order in which the page shows them. */
@@ -122,7 +124,11 @@ export function zitat(text: string): string {
 export function generate(seed: number, props: Props): Task {
   if (props.bauplan) {
     const { text, stufe, merkmal } = built(seed, props);
-    return { modus: "einordnen", text, stufen: [stufe], merkmal, fassungen: [], zeigen: [] };
+    const tipp =
+      props.bauplan === "stil"
+        ? "Suche beide Handlungen: Steht jede in einem Verb oder in einem Nomen?"
+        : "Zähle die Mittel: Welche Wörter und Fragen sollen lenken?";
+    return { modus: "einordnen", text, stufen: [stufe], merkmal, tipp, fassungen: [], zeigen: [] };
   }
   const aufgabe = pick(props.aufgaben ?? [], seed);
   const fassungen = aufgabe.fassungen ?? [];
@@ -179,7 +185,7 @@ export function reason(task: Task, answer: Answer, props: Props, _lang?: string)
     const fassung = task.fassungen[answer];
     return fassung ? `Diese Fassung gehört auf eine andere Stufe. ${fassung.merkmal}` : undefined;
   }
-  return `Die Stufe passt noch nicht zu den Merkmalen. ${task.merkmal} Zwischen „${props.links}“ und „${props.rechts}“: Wie weit geht das?`;
+  return `Die Stufe passt noch nicht zu den Merkmalen. ${task.tipp ?? task.merkmal} Vergleiche noch einmal: Wie nah ist die Äußerung an „${props.links}“, wie nah an „${props.rechts}“?`;
 }
 
 const stepName = (n: number, props: Props) => `Stufe ${n} (${props.stufen[n - 1] ?? ""})`;

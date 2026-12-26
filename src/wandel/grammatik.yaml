@@ -6,7 +6,7 @@ competencies:
 scope: "Die Seite lehrt Wandel in der Grammatik: Starke Verben werden schwach (buk wird zu backte, molk zu melkte).
   Nach wegen steht in der Standardsprache der Genitiv, umgangssprachlich und in Süddeutschland und Österreich auch
   der Dativ. Ein Satz aus dem Froschkönig von 1857 zeigt Unterschiede zu heute: wo für als, andere Wortstellung,
-  daß statt dass (Rechtschreibreform 1996)."
+  daß statt dass (neue Rechtschreibung, gültig seit 1998)."
 blocks:
   - type: self-test
     question: "Welche Form ist älter: „er buk“ oder „er backte“?"
@@ -24,8 +24,7 @@ blocks:
     title: Darum geht es
     blocks:
       - type: text
-        text: Nicht nur Wörter ändern sich, auch Formen und Regeln. **Danach kannst du** drei Unterschiede zwischen
-          altem und heutigem Deutsch begründen.
+        text: Auf der Seite davor ging es um neue Wörter. Auch Formen und Regeln ändern sich. **Danach kannst du** Unterschiede zwischen früherem und heutigem Deutsch sowie zwischen Umgangs- und Standardsprache benennen. Ändert sich nur, was als richtig gilt, heißt die Ursache im Steckbrief „Wandel der Norm“.
   - type: section
     id: verben
     title: Starke Verben werden schwach
@@ -57,7 +56,7 @@ blocks:
     title: Ein alter Satz
     blocks:
       - type: quote
-        text: In den alten Zeiten, wo das Wünschen noch geholfen hat, lebte ein König, dessen Töchter waren alle schön
+        text: In den alten Zeiten, wo das Wünschen noch geholfen hat, lebte ein König, dessen Töchter waren alle schön, aber die jüngste war so schön, daß die Sonne selber …
         origin:
           author: Brüder Grimm
           work: Der Froschkönig oder der eiserne Heinrich
@@ -66,9 +65,9 @@ blocks:
         licence: gemeinfrei
       - type: text
         text:
-          "Heute würde man eher sagen: „In den alten Zeiten, **als** das Wünschen noch geholfen hat, lebte ein König,
-          **dessen Töchter alle schön waren**.“ Im selben Märchen steht auch „daß“. Seit der Rechtschreibreform von
-          1996 schreibt man **dass**: Hier hat sich die **Norm** geändert."
+          "Der Satz klingt heute alt. Warum, findest du in der letzten Aufgabe selbst heraus. Achte auf das Wort nach
+          „Zeiten“, auf die Stellung der Verben und auf die Schreibung. Schreibregeln ändern sich nämlich auch: Die neue
+          Rechtschreibung wurde 1996 beschlossen und gilt seit 1998."
   - type: section
     id: uebung
     title: Übung
@@ -91,9 +90,9 @@ blocks:
             - wort: dass
               satz: Ich weiß, dass du kommst.
               zeit:
-                - wann: bis 1996
+                - wann: bis 1998
                   was: Man schrieb „daß“.
-                - wann: seit 1996
+                - wann: seit 1998
                   was: "Die Rechtschreibregeln wurden geändert: „dass“."
               ursache: Wandel der Norm
               grund: "Nur die Rechtschreibregel wurde geändert."
@@ -124,15 +123,13 @@ blocks:
         id: alt-neu
         text: "Alte oder umgangssprachliche Form und heutige Standardform: Was gehört zusammen?"
         pairs:
-          - left: die Zeit, wo alles begann
-            right: die Zeit, als alles begann
           - left: wegen dem Wetter
             right: wegen des Wetters
           - left: er buk
             right: er backte
-          - left: daß
-            right: dass
-        explanation: "Jedes Paar zeigt einen Wandel: beim Anschlusswort, beim Fall, beim Verb und bei der Schreibung."
+          - left: sie molk
+            right: sie melkte
+        explanation: "Jedes Paar zeigt einen Wandel: beim Fall und beim Verb."
       - type: open-task
         id: vergleich
         task: Vergleiche den Märchensatz mit heutigem Deutsch. Beschreibe drei Unterschiede und nenne zu jedem, was
@@ -148,4 +145,4 @@ blocks:
             kind: form
         solution: "1. Der Satz verwendet **wo** für eine Zeit. Heute sagt man meist **als**. 2. Die Wortstellung nach
           „dessen“ ist wie im Hauptsatz. Heute steht das Verb am Ende: „dessen Töchter alle schön **waren**“. 3. Das
-          Märchen schreibt **daß**. Seit 1996 schreibt man **dass**, weil die Norm geändert wurde."
+          Märchen schreibt **daß**. Seit 1998 gilt die neue Rechtschreibung mit **dass**: Die Norm wurde geändert."

@@ -24,8 +24,8 @@ blocks:
     blocks:
       - type: text
         text:
-          "Zwei Wörter können dieselbe Sache meinen und verschieden wirken. **Danach kannst du** beschönigende Wörter
-          und Schlagwörter erkennen und ihre **Wertung** nennen: aufwertend, neutral oder abwertend."
+          "Von der Sprache der Fächer geht es jetzt zur Sprache, die lenken will. Zwei Wörter können dieselbe Sache meinen und verschieden wirken. **Danach kannst du** beschönigende Wörter
+          und Schlagwörter erkennen und ihre **Wertung** nennen: aufwertend, beschönigend, neutral oder abwertend."
   - type: section
     id: regel
     title: Zwei Mittel
@@ -45,6 +45,20 @@ blocks:
       - type: definition
         term: beschönigendes Wort (Euphemismus)
         explanation: Ein Wort, das etwas Unangenehmes harmloser klingen lässt.
+      - type: table
+        caption: Vier Wertungen
+        header:
+          - Wertung
+          - Das Wort …
+        rows:
+          - - aufwertend
+            - lobt, etwa „Fachkraft“ statt „Hilfe“
+          - - beschönigend
+            - lässt Unangenehmes harmloser klingen
+          - - neutral
+            - nennt nur die Sache
+          - - abwertend
+            - macht schlecht
       - type: definition
         term: Schlagwort
         explanation: Ein Wort, das ohne Begründung gut oder schlecht klingt, etwa „Freiheit“, „Zukunft“ oder „Chaos“.
@@ -52,6 +66,9 @@ blocks:
     id: uebung
     title: Übung
     blocks:
+      - type: text
+        text: Im Wortnetz gibst du für jedes Wort an, wie es mit dem Wort in der Mitte verbunden ist. Unter „Die
+          Proben“ steht, wie du das prüfst.
       - type: vue-component
         id: netz
         component: Wortnetz
@@ -63,7 +80,7 @@ blocks:
               kandidaten:
                 - text: Preisanpassung
                   verbindung: Synonym
-                  probe: Er meint dieselbe Sache, klingt aber harmloser.
+                  probe: Es meint dieselbe Sache, klingt aber harmloser.
                 - text: Preissenkung
                   verbindung: Gegenwort
                   probe: Es dreht den Sinn um.
@@ -113,7 +130,7 @@ blocks:
           eintraege:
             - wort: Preisanpassung
               satz: Wir nehmen eine Preisanpassung vor.
-              wertung: aufwertend
+              wertung: beschönigend
               grund: „Preisanpassung“ und „Preiserhöhung“ meinen dasselbe. „Anpassung“ klingt harmlos.
             - wort: Preiserhöhung
               satz: Die Preiserhöhung gilt ab Mai.
@@ -121,11 +138,11 @@ blocks:
               grund: „Preiserhöhung“ sagt direkt, was geschieht; „Preisanpassung“ beschönigt es.
             - wort: Nullwachstum
               satz: Wir hatten in diesem Jahr Nullwachstum.
-              wertung: aufwertend
+              wertung: beschönigend
               grund: „Nullwachstum“ klingt noch nach Wachstum. Neutral wäre „kein Wachstum“.
             - wort: freisetzen
               satz: Wir setzen Mitarbeitende frei.
-              wertung: aufwertend
+              wertung: beschönigend
               grund: „freisetzen“ klingt nach Freiheit. Neutral ist „entlassen“.
             - wort: rausschmeißen
               satz: Die Chefin hat ihn rausgeschmissen.
@@ -138,7 +155,7 @@ blocks:
         examples:
           accepted:
             - answer:
-                wertung: aufwertend
+                wertung: beschönigend
               seed: 1
           rejected:
             - answer:
@@ -151,9 +168,9 @@ blocks:
           - text: „frei“ und „Zukunft“ klingen gut, ohne dass etwas begründet wird.
             correct: true
             info: Niemand erfährt, was genau gemeint ist.
-          - text: Er enthält eine Zahl.
+          - text: Er nennt ein Ziel und ist damit begründet.
             correct: false
-            info: Der Satz hat keine Zahl.
+            info: Ein Ziel zu nennen ist noch kein Grund.
           - text: Er ist eine Frage.
             correct: false
             info: Er ist ein Ausruf.

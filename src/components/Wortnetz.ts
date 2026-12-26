@@ -5,15 +5,18 @@ import { pick } from "./Zufall.ts";
 export const VERBINDUNGEN = ["Synonym", "Gegenwort", "Oberbegriff", "Unterbegriff", "Wortfamilie", "keine"] as const;
 export type Verbindung = "Synonym" | "Gegenwort" | "Oberbegriff" | "Unterbegriff" | "Wortfamilie" | "keine";
 
-/** The test each connection has to pass. */
-export const PROBEN: Record<Verbindung, string> = {
-  Synonym: "Kann es das Kernwort im Satz ersetzen, ohne dass sich der Sinn ändert?",
-  Gegenwort: "Dreht es den Sinn um?",
-  Oberbegriff: "Stimmt der Satz „Ein Kernwort ist ein …“?",
-  Unterbegriff: "Stimmt der Satz „Ein … ist ein Kernwort“?",
-  Wortfamilie: "Steckt derselbe Wortstamm darin?",
-  keine: "Keine der Proben geht auf.",
-};
+/** The test each connection has to pass, asked for the word in the middle. */
+export function probe(name: Verbindung, wort: string): string {
+  const proben: Record<Verbindung, string> = {
+    Synonym: `Kann es „${wort}“ im Satz ersetzen, ohne dass sich der Sinn ändert?`,
+    Gegenwort: `Dreht es den Sinn von „${wort}“ um?`,
+    Oberbegriff: `Ist „${wort}“ eine Art davon?`,
+    Unterbegriff: `Ist es eine Art von „${wort}“?`,
+    Wortfamilie: `Steckt derselbe Wortstamm darin wie in „${wort}“?`,
+    keine: "Keine der Proben geht auf.",
+  };
+  return proben[name];
+}
 
 export const URSACHEN = [
   "Sprachkontakt",
@@ -46,8 +49,8 @@ export function ursachen(eintraege: Eintrag[]): Ursache[] {
   return URSACHEN.filter((u) => norm || u !== "Wandel der Norm");
 }
 
-export const WERTUNGEN = ["aufwertend", "neutral", "abwertend"] as const;
-export type Wertung = "aufwertend" | "neutral" | "abwertend";
+export const WERTUNGEN = ["aufwertend", "beschönigend", "neutral", "abwertend"] as const;
+export type Wertung = "aufwertend" | "beschönigend" | "neutral" | "abwertend";
 
 export interface Kandidat {
   text: string;
@@ -128,7 +131,8 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     const chosen = VERBINDUNGEN.find((v) => v === answer.verbindungen?.[index]);
     const kandidat = list[index];
     if (!kandidat) return undefined;
-    const test = chosen && chosen !== "keine" ? PROBEN[chosen] : "Probiere jede Verbindung mit ihrer Probe aus.";
+    const test =
+      chosen && chosen !== "keine" ? probe(chosen, task.wort) : "Probiere jede Verbindung mit ihrer Probe aus.";
     return `Prüfe „${kandidat.text}“ noch einmal. ${test}`;
   }
   if (task.ursache !== undefined && answer.ursache !== task.ursache)

@@ -8,8 +8,7 @@ scope: "Die Seite lehrt vier Muster: Verallgemeinerung über eine ganze Gruppe, 
   das wirklich für jeden einzelnen Menschen der Gruppe? Alle Beispiele nutzen erfundene Gruppen."
 blocks:
   - type: text
-    text: Die Mittel aus dem Kapitel davor, besonders [Verallgemeinerung und Schlagwort](/einfluss/saetze/), wirken
-      auch hier. Alle Gruppen auf dieser Seite sind erfunden.
+    text: "Die Mittel aus dem Kapitel Manipulation durch Sprache, besonders [Verallgemeinerung und Schlagwort](/einfluss/saetze/), wirken auch hier. Alle Gruppen auf dieser Seite sind erfunden, zum Beispiel die Zorkianer, Leute vom Planeten Zork, und die Fans des FC Wolkenkuckucksheim."
   - type: self-test
     question: „Die aus der 9c sind alle faul.“ Gilt das sicher für jede Person der 9c?
     options:
@@ -26,9 +25,7 @@ blocks:
     title: Darum geht es
     blocks:
       - type: text
-        text:
-          "**Diskriminierend** ist Sprache, die Menschen wegen einer Gruppe schlechter stellt oder abwertet. **Danach
-          kannst du** vier Muster erkennen."
+        text: "**Diskriminierend** ist Sprache, die Menschen wegen einer Gruppe schlechter stellt oder abwertet. Im Alltag trifft Abwertung oft Menschen wegen Herkunft, Geschlecht, Religion oder Behinderung. Die Muster sind dieselben; hier übst du sie an erfundenen Gruppen, damit niemand verletzt wird. **Danach kannst du** vier Muster erkennen."
   - type: section
     id: muster
     title: Vier Muster
@@ -39,9 +36,9 @@ blocks:
           - Muster
           - Beispiel (erfunden)
         rows:
-          - - "**Verallgemeinerung:** über alle"
+          - - "**Verallgemeinerung:** „alle“, „immer“, „nie“"
             - „Die aus der 9c sind alle faul.“
-          - - "**Klischee:** ein festes Bild"
+          - - "**Klischee:** ein oft gehörtes, festes Bild"
             - "„Zorkianer sind eben geizig.“ Das ist ein Klischee: Es sagt nichts über eine einzelne Person."
           - - "**abwertende Bezeichnung**"
             - „Krawallbrüder“ für die Fans des FC Wolkenkuckucksheim
@@ -52,7 +49,16 @@ blocks:
         blocks:
           - type: text
             text: Gilt das wirklich für **jeden einzelnen Menschen** dieser Gruppe? Ein Lob über eine ganze Gruppe („Die
-              aus der 9c sind alle Genies“) ist ebenfalls ein Klischee.
+              aus der 9c sind alle Genies“) ist ebenfalls ein Klischee. Verallgemeinerung und Klischee kommen oft zusammen. „alle“ verrät die eine, „typisch“ oft das andere.
+      - type: definition
+        term: diskriminierend
+        explanation: Sprache, die Menschen wegen einer Gruppe schlechter stellt oder abwertet.
+      - type: definition
+        term: Verallgemeinerung
+        explanation: Eine Aussage über alle, obwohl man nicht alle kennt.
+      - type: definition
+        term: Klischee
+        explanation: Ein festes, oft wiederholtes Bild von einer Gruppe, das auf Einzelne nicht passen muss.
   - type: section
     id: uebung
     title: Übung
@@ -63,11 +69,11 @@ blocks:
         pairs:
           - left: „Alle Fans des FC Wolkenkuckucksheim sind laut.“
             right: Verallgemeinerung
-          - left: "„Typisch Zorkianer: können nicht pünktlich sein.“ (ein Klischee)"
+          - left: "„Typisch Zorkianer: verträumt und immer mit dem Kopf in den Wolken.“"
             right: Klischee
           - left: „Das Zork-Gesindel ist wieder da.“
             right: abwertende Bezeichnung
-          - left: „Kommt ein Zorkianer nie zu spät? Nur, wenn er schon gestern losging.“
+          - left: „Wann kommt ein Zorkianer mal pünktlich? Wenn er schon gestern losgegangen ist.“
             right: Witz auf Kosten einer Gruppe
         explanation: Achte darauf, ob über alle geredet wird, ob ein festes Bild genutzt wird, ob ein Name abwertet
           oder ob gelacht wird.
@@ -83,9 +89,9 @@ blocks:
           - text: „Ali hat gestern sein Heft vergessen.“
             correct: true
             info: Eine Person, ein Vorfall.
-          - text: „Jungs vergessen immer ihr Heft.“
+          - text: „Zorkianer vergessen immer ihr Heft.“
             correct: false
-            info: Das ist eine Verallgemeinerung über eine Gruppe, ein Klischee.
+            info: Das ist eine Verallgemeinerung über eine Gruppe.
           - text: „Die aus der letzten Reihe sind vergesslich.“
             correct: false
             info: Auch das verallgemeinert.

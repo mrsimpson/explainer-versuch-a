@@ -30,6 +30,11 @@ blocks:
     id: regel
     title: So schreibst du um
     blocks:
+      - type: text
+        text: Die zwei Ebenen von der Seite davor erklären viele Störungen. Ein Gespräch kippt oft, wenn eine Person
+          die Sache meint und die andere die Beziehung hört. Oder hinter dem Streit über eine Kleinigkeit steckt ein
+          Streit über die Beziehung. Im Kommunikationsmodell heißt das, Sender und Empfänger legen Verschiedenes in
+          dieselbe Nachricht.
       - type: table
         caption: Vorher und nachher
         header:
@@ -57,11 +62,13 @@ blocks:
           links: Sachebene
           rechts: Beziehungsebene
           stufen: &id001
-            - nur die Sache
+            - fast nur die Sache
+
             - vor allem Sache
             - beides gleich
             - vor allem Beziehung
-            - nur die Beziehung
+            - fast nur die Beziehung
+
           aufgaben:
             - text: "A: „Wann fährt der Bus?“ B: „Um Viertel nach.“"
               stufe: 1
@@ -76,9 +83,9 @@ blocks:
               auch:
                 - 3
               merkmal: Eine Sache ist da (das Plakat), B macht daraus einen Vorwurf.
-            - text: "A: „Die Arbeit ist in Mathe Freitag.“ B: „Danke. Du bist aber gut informiert.“"
+            - text: "A: „Die Arbeit ist in Mathe Freitag.“ B: „Danke, gut, dass du Bescheid weißt!“"
               stufe: 2
-              merkmal: Vor allem Information, nebenbei ein freundliches Lob.
+              merkmal: Vor allem Information, dazu ein freundlicher Dank.
         examples:
           accepted:
             - answer: 1
