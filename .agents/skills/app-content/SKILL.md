@@ -57,6 +57,9 @@ die `examples` an.
 Vorrat je Aufgabe: meist 2 bis 8 Einträge; „Neue Aufgabe“ geht ihn der Reihe nach durch. Hilfsmodul `Zufall.ts`
 (Reihenfolge aus der Aufgabennummer). Die Komponenten tragen ihre deutschen Bedienwörter selbst, nicht in den `props`.
 
+Steckbrief: Jeder Eintrag mit `ursache` hat einen `grund` (erscheint unter „Lösung“). Die Rückmeldung richtet sich nach der
+falsch gewählten Ursache. „Wandel der Norm“ steht nur zur Wahl, wo ein Eintrag der Karte sie hat.
+
 ## Figures
 
 Keine Bilder. Der Regler und das Wortnetz sind die Darstellungen; Farben nur aus den Variablen der Seite, jede Aussage
@@ -82,4 +85,5 @@ auch als Text.
 ## Rules learned from mistakes
 
 - Ein Export `show` in der Logik einer Komponente verlangt auch `template`, `params` und `mistakes`; deshalb heißt er `asText`.
+- Beispieltabellen nennen andere Wörter als die Aufgaben darunter; Beschriftungen (Zeitleiste) verraten die Antwort nicht.
 - Typen der `props` als ausgeschriebene Literale, nicht aus `typeof LISTE[number]` abgeleitet.

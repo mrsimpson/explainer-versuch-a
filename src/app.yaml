@@ -2,9 +2,7 @@
 format: 2
 strand: deutsch/sprache
 title: Sprache und Wirkung
-intro: "Wie wandelt sich Sprache? Wie unterscheidet sie sich nach Region und Fach? Und wie wirkt sie: sachlich,
-  verletzend oder beeinflussend? Du untersuchst kurze Äußerungen. Dabei begleiten dich zwei Werkzeuge: der **Regler**,
-  auf dem du Äußerungen zwischen zwei Polen einordnest, und das **Wortnetz** mit seinem Steckbrief."
+intro: "Wie wandelt sich Sprache? Wie unterscheidet sie sich nach Region und Fach? Und wie wirkt sie: sachlich, verletzend oder beeinflussend? Das untersuchst du an kurzen Äußerungen. Dabei begegnen dir zwei Werkzeuge. Beim **Wortnetz** nimmst du ein Wort unter die Lupe, etwa auf seinem **Steckbrief**, einer kurzen Karte mit Angaben zum Wort. Beim **Regler** ordnest du eine Äußerung auf einer Skala zwischen zwei Gegensätzen ein."
 languages:
   - de
 chapters:

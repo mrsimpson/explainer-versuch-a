@@ -82,6 +82,12 @@ For you, the assistant. The process is in AGENTS.md; this plan holds the method.
 - Die Aufgabe „jeden Bildschirm ansehen“ wurde abgehakt, bevor Startseite, Wiederholungsseiten und die meisten Desktop-Ansichten angesehen waren; das ist danach nachgeholt worden. Am Desktop wurde bei Seiten mit Reitern vor allem der erste Reiter angesehen.
 - Ende wie vom Creator verlangt nach der Phase Code: keine Selbsteinschätzung, kein Veröffentlichen, kein Katalog, keine Rückschau.
 
+**Learner Check der Musterseite wandel/woerter (nachgeholt, eigener Unteragent):** Befunde: 4 Stellen „hängen geblieben oder geraten“, mehrere offene Fragen je Baustein, verratene Antworten, 4 ohne die Seite lösbare Aufgaben, 7 unklare Sätze.
+
+Geändert: Die Fragen zu „neue Sache“ und „digitale Kommunikation“ trennen die beiden Ursachen schärfer. Die Tabelle nennt andere Beispielwörter als die Aufgaben. Der Steckbrief wird vor der Aufgabe erklärt. Die Rückmeldung richtet sich nach der falsch gewählten Ursache, und „Lösung“ begründet die richtige. „Wandel der Norm“ steht nur zur Wahl, wo eine Karte es als Antwort hat. Zeitleisten-Beschriftungen verraten die Ursache nicht mehr. Aufgaben mit Fenster und „Uni“ durch weniger offensichtliche Fälle ersetzt. Der Text der Startseite erklärt Wortnetz, Steckbrief und Regler. Der Verweis „Lies unten nach“ nennt die Überschrift (auch auf wandel/grammatik).
+
+Nicht umgesetzt: Zählung „Aufgabe Nr.“, grauer „Prüfen“-Knopf, Wiederholung der richtigen Antwort und „Lies dazu noch einmal auf dieser Seite nach“ kommen aus app-templates. Die leere Seite unter `/wandel/woerter.html` betrifft nur den Entwicklungsserver; die App verlinkt `/wandel/woerter/`. Zuordnen und Auswahl bleiben teils aus dem Alltag lösbar: Sie üben die Begriffe, bevor der Steckbrief sie anwendet.
+
 ## Explore
 
 <!--
@@ -221,7 +227,10 @@ page, which a link. -->
 - [x] Kapitel 4 Sach- und Beziehungsebene mit ZweiEbenen.
 - [x] Kapitel 5 Manipulation durch Sprache.
 - [x] Kapitel 6 Diskriminierende Sprache.
-<!-- tasks: pages (6 added): the other pages or screens, after the pattern -->
+- [ ] Nachgeholt (Auftrag der Orchestrator-Session, zweite Stufe): Learner Check der Musterseite wandel/woerter durch einen eigenen Unteragenten; Befunde beheben, unter Notes festhalten.
+- [ ] Nachgeholt: Whole-app Check durch einen eigenen Unteragenten; Befunde beheben, unter Notes festhalten.
+- [ ] Nachgeholt: Subject Check aller Seiten durch einen eigenen Unteragenten; Befunde beheben, unter Notes festhalten.
+<!-- tasks: pages (9 added): the other pages or screens, after the pattern -->
 - [x] Update the content guide so that it describes the app as built (`app-content-matches`).
 - [x] Run `npx --no -- lernapps check` until it passes.
 - [x] Look at every screen and state, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
@@ -239,7 +248,7 @@ page, which a link. -->
 
 ### Tasks
 
-- [ ] Load skill `lernapps-explainer-self-assessment`. Add the self-assessment as it says, or write under "Key
+- [x] Load skill `lernapps-explainer-self-assessment`. Add the self-assessment as it says, or write under "Key
       decisions" why the app has none. Commit.
 - [ ] Load skill `lernapps-github`. Set up the repository and Pages as it says.
 - [ ] Push `work`, open the preview pull request and see its checks to green, as skill `lernapps-github` says.

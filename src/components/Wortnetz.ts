@@ -29,6 +29,23 @@ export type Ursache =
   | "digitale Kommunikation"
   | "Wandel der Norm";
 
+/** What to check again after choosing this cause by mistake; it must not name the right one. */
+const TIPPS: Record<Ursache, string> = {
+  Sprachkontakt: "Kommt hier wirklich ein Wort aus einer anderen Sprache, und ist genau das der wichtigste Grund?",
+  "neue Sache oder Technik":
+    "Benennt das Wort einen Gegenstand, den es vorher nicht gab? Oder eher etwas, das man tut, oder eine alte Sache?",
+  Sprachökonomie: "Ist hier wirklich etwas kürzer oder einfacher geworden?",
+  "digitale Kommunikation": "Benennt das Wort, was man im Netz oder mit digitalen Diensten tut?",
+  "Wandel der Norm":
+    "Hat sich nur geändert, was als richtig gilt? Oder ist ein neues Wort oder eine neue Form entstanden?",
+};
+
+/** The causes a list of entries offers: the change of a norm only where one of them has it. */
+export function ursachen(eintraege: Eintrag[]): Ursache[] {
+  const norm = eintraege.some((e) => e.ursache === "Wandel der Norm");
+  return URSACHEN.filter((u) => norm || u !== "Wandel der Norm");
+}
+
 export const WERTUNGEN = ["aufwertend", "neutral", "abwertend"] as const;
 export type Wertung = "aufwertend" | "neutral" | "abwertend";
 
@@ -115,7 +132,7 @@ export function reason(task: Task, answer: Answer, _props?: Props, _lang?: strin
     return `Prüfe „${kandidat.text}“ noch einmal. ${test}`;
   }
   if (task.ursache !== undefined && answer.ursache !== task.ursache)
-    return "Zur Ursache: Kam das Wort von außen? Gab es die Sache vorher nicht? Ist es kürzer geworden? Kommt es aus dem Netz? Oder hat sich nur geändert, was als richtig gilt?";
+    return `Zur Ursache: ${TIPPS[URSACHEN.find((u) => u === answer.ursache) ?? "Sprachkontakt"]}`;
   return `Zur Wertung: ${task.grund ?? "Klingt das Wort gut, schlecht oder nur sachlich?"}`;
 }
 

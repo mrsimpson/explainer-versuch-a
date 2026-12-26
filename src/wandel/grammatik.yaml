@@ -18,7 +18,7 @@ blocks:
         correct: false
         info: „backte“ ist die jüngere Form.
     right: Richtig.
-    wrong: Lies unten, was mit starken Verben passiert.
+    wrong: Unter „Starke Verben werden schwach“ erfährst du, was passiert.
   - type: section
     id: ziel
     title: Darum geht es
@@ -87,6 +87,7 @@ blocks:
                 - wann: heute meist
                   was: er backte (eine Regel für viele Verben)
               ursache: Sprachökonomie
+              grund: "Eine Regel für viele Verben macht die Sprache einfacher."
             - wort: dass
               satz: Ich weiß, dass du kommst.
               zeit:
@@ -95,6 +96,7 @@ blocks:
                 - wann: seit 1996
                   was: "Die Rechtschreibregeln wurden geändert: „dass“."
               ursache: Wandel der Norm
+              grund: "Nur die Rechtschreibregel wurde geändert."
             - wort: melkte
               satz: Sie melkte die Kuh.
               zeit:
@@ -103,6 +105,7 @@ blocks:
                 - wann: auch
                   was: sie melkte (wie die meisten Verben)
               ursache: Sprachökonomie
+              grund: "Eine Regel für viele Verben macht die Sprache einfacher."
         examples:
           accepted:
             - answer:

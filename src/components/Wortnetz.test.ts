@@ -29,6 +29,6 @@ test("each connection counts", () => {
 test("the profile card checks cause and valuation", () => {
   const task = generate(1, card);
   expect(check(task, { ursache: "Sprachökonomie", wertung: "neutral" })).toBe(true);
-  expect(reason(task, { ursache: "Sprachkontakt", wertung: "neutral" })).toContain("von außen");
+  expect(reason(task, { ursache: "Sprachkontakt", wertung: "neutral" })).toContain("aus einer anderen Sprache");
   expect(reason(task, { ursache: "Sprachökonomie", wertung: "abwertend" })).toContain("sachlich");
 });
