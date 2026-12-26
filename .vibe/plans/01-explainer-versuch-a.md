@@ -88,6 +88,8 @@ Geändert: Die Fragen zu „neue Sache“ und „digitale Kommunikation“ trenn
 
 Nicht umgesetzt: Zählung „Aufgabe Nr.“, grauer „Prüfen“-Knopf, Wiederholung der richtigen Antwort und „Lies dazu noch einmal auf dieser Seite nach“ kommen aus app-templates. Die leere Seite unter `/wandel/woerter.html` betrifft nur den Entwicklungsserver; die App verlinkt `/wandel/woerter/`. Zuordnen und Auswahl bleiben teils aus dem Alltag lösbar: Sie üben die Begriffe, bevor der Steckbrief sie anwendet.
 
+**Hinweis zum Plan:** Die Aufgabe „Selbsteinschätzung“ (Commit, erste Aufgabe) ist versehentlich abgehakt. Sie wurde **nicht** gemacht: Die App hat keine Selbsteinschätzung. `plan done` hakt in der Phase Commit nur dort ab; die drei nachgeholten Prüfaufgaben in Code bleiben deshalb offen und gelten mit den Einträgen hier.
+
 ## Explore
 
 <!--
