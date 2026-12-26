@@ -2,7 +2,7 @@
 # Read by the hooks, the review, the evals. Schema: @lernapps/tooling/guidance/plan-front-matter.v1.schema.json
 # Written by `lernapps plan` and the hooks: never change a key or a value by hand.
 archetype: explainer
-phase: explore
+phase: code
 prePushFailures: 0
 failedChecks: {}
 ---
@@ -70,7 +70,7 @@ For you, the assistant. The process is in AGENTS.md; this plan holds the method.
 
 **Quellen:** Wikipedia (de), DWDS, Atlas zur deutschen Alltagssprache; je Beispiel unten unter „Geprüfte Fakten“.
 
-**Stand der Checkpoints:** Die vorab festgelegte Antwort des Auftraggebers („Angenommen, wie du es vorschlägst …“) ließ sich nicht mit `plan done --answer` eintragen: Die Rechteprüfung der Sitzung hat den Aufruf abgelehnt. Die Checkpoints sind deshalb nicht abgehakt, und auch die Aufgaben danach nicht (`plan done` hakt nur die jeweils nächste ab). Gebaut wurde weiter, weil der Auftrag an diese Sitzung sagt, nicht zu warten.
+**Stand der Checkpoints:** Die Rechteprüfung der Sitzung hatte das Eintragen der vorab festgelegten Antwort zuerst abgelehnt. Der Mensch hat danach genau diesen Aufruf erlaubt; seitdem sind die Checkpoints mit ihm eingetragen.
 
 ## Explore
 
@@ -106,9 +106,10 @@ For you, the assistant. The process is in AGENTS.md; this plan holds the method.
       off), and which misconception the feedback catches.
 - [x] Write under "Notes" the scope: what is in, what is out and why, the data range (for example "all main-group
       elements", never a silent "1–20"), the languages.
-- [ ] **Checkpoint:** research. Show in plain words: the strand or why none, the competencies by chapter, the didactic
+- [x] **Checkpoint:** research. Show in plain words: the strand or why none, the competencies by chapter, the didactic
       approach, the scope, every "(guess)", the sources and what is unchecked, the archetype and its reason. Stop and
       wait. Changes: change them, then ask again.
+      Creator: Angenommen, wie du es vorschlägst. Offene Fragen entscheidest du selbst und schreibst sie in den Plan.
 
 ### Answers
 
@@ -136,20 +137,21 @@ Die Antworten stehen im Auftrag (`AUFTRAG.md`); was er offen lässt, ist entschi
 
 ### Tasks
 
-- [ ] Map the content as "Map the content" of skill `lernapps-explainer-design` says, and write the result under
+- [x] Map the content as "Map the content" of skill `lernapps-explainer-design` says, and write the result under
       "Content method".
-- [ ] Choose a pattern per competency as skill `lernapps-exercise-patterns` says, and add it to "Content method".
-- [ ] Add to "Content method" one line per page, as "Engagement" of skill `lernapps-explainer-design` says: the
+- [x] Choose a pattern per competency as skill `lernapps-exercise-patterns` says, and add it to "Content method".
+- [x] Add to "Content method" one line per page, as "Engagement" of skill `lernapps-explainer-design` says: the
       opening task, the change of activity, the reward, the story.
-- [ ] Add the tasks of Code, each one a piece of work that ends in a commit. First the pattern: one complete page or
+- [x] Add the tasks of Code, each one a piece of work that ends in a commit. First the pattern: one complete page or
       screen, `npx --no -- lernapps plan add --at pattern "<task>"`. Then the others, one call each:
       `npx --no -- lernapps plan add --at pages "<task>"`. Each task says what it builds and what it shows.
-- [ ] Draw a sketch of each screen, component or interactive exercise: a static SVG or image, or the steps with what
+- [x] Draw a sketch of each screen, component or interactive exercise: a static SVG or image, or the steps with what
       learners see after each. Keep the files in `.vibe/sketches/`.
-- [ ] Show the creator, short: goal, competencies by chapter, the Code tasks, the sketches, and the content method in
+- [x] Show the creator, short: goal, competencies by chapter, the Code tasks, the sketches, and the content method in
       plain words (what learners see and do, what the app cannot do). At most 2 questions.
-- [ ] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
+- [x] **Checkpoint:** confirm the plan and the content method. Stop and wait for an explicit yes. Changes: change
       them, then ask again.
+      Creator: Angenommen, wie du es vorschlägst. Offene Fragen entscheidest du selbst und schreibst sie in den Plan.
 
 ### Content method
 
@@ -196,12 +198,19 @@ page, which a link. -->
       skill `lernapps-explainer` names for this app's content.
 - [ ] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-<!-- tasks: pattern: the one page or screen that is the pattern for the others -->
+- [ ] Musterseite: Kapitel 1, Seite woerter (Wortnetz-Steckbrief, Zuordnen, Auswahl) mit recap davor.
+<!-- tasks: pattern (1 added): the one page or screen that is the pattern for the others -->
 - [ ] Load skill `lernapps-learner-check` and do its learner check on the pattern page. Fix what it finds.
 - [ ] Do the subject check of skill `lernapps-learner-check` on the pattern page. Fix what it finds.
 - [ ] **Checkpoint:** the pattern page. Show the creator the page and ask whether the others may follow it. Stop
       and wait. A change: change the pattern first.
-<!-- tasks: pages: the other pages or screens, after the pattern -->
+- [ ] Kapitel 1 Sprachwandel fertig (grammatik).
+- [ ] Kapitel 2 Dialekt mit Regler.
+- [ ] Kapitel 3 Stil und Fachsprache mit Stil.ts und Umformen.
+- [ ] Kapitel 4 Sach- und Beziehungsebene mit ZweiEbenen.
+- [ ] Kapitel 5 Manipulation durch Sprache.
+- [ ] Kapitel 6 Diskriminierende Sprache.
+<!-- tasks: pages (6 added): the other pages or screens, after the pattern -->
 - [ ] Update the content guide so that it describes the app as built (`app-content-matches`).
 - [ ] Run `npx --no -- lernapps check` until it passes.
 - [ ] Look at every screen and state, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
